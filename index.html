@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Premium Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="shortcut icon" href="./images/light-js.svg" type="image/x-icon">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <h1>JavaScript Revision Notes</h1>
+                <p>My daily modular learning guide for quick revision.</p>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="icon">🌙</span> Dark Mode
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+
+        <!-- ==================== TOPIC 1: VARIABLES ==================== -->
+        <h1 class="category-title">📌 ১. Variables & Output Display</h1>
+
+        <!-- Sub-card: Variable Declaration -->
+        <article class="topic-section">
+            <h2>Variables Declaration (let & const)</h2>
+            <p><strong>ভ্যারিয়েবল (Variable) কী?</strong><br>
+                প্রোগ্রামিংয়ে ভ্যারিয়েবল হলো একটি নামযুক্ত মেমোরি কন্টেইনার বা পাত্রের মতো, যার মধ্যে আমরা কোনো ডেটা
+                (যেমন: সংখ্যা, টেক্সট, বুলিয়ান ইত্যাদি) সাময়িকভাবে জমা করে রাখি যাতে পরবর্তীতে কোডের যেকোনো জায়গায় তা
+                ব্যবহার করতে পারি।</p>
+
+            <p><strong>`let` এবং `const`-এর মধ্যে পার্থক্য:</strong></p>
+            <ul>
+                <li><strong>let:</strong> যখন কোনো ভ্যারিয়েবলের মান পরবর্তীতে পরিবর্তন করার প্রয়োজন হতে পারে
+                    (Re-assignable), তখন `let` ব্যবহার করা হয়।</li>
+                <li><strong>const:</strong> 'Constant' শব্দ থেকে `const` এসেছে। যেসব ডেটার মান একবার ডিক্লেয়ার করার পর
+                    আর কখনোই পরিবর্তন হবে না (Fixed value), সেগুলোর জন্য `const` ব্যবহার করা হয়।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">userName</span> = <span class="str">'Shawon'</span>;
+<span class="var">userName</span> = <span class="str">'Sazzad Shawon'</span>; <span class="cmt">// Value পরিবর্তন সম্ভব</span>
+
+<span class="kw">const</span> <span class="var">birthYear</span> = <span class="num">2001</span>; <span class="cmt">// Value পরিবর্তন করার চেষ্টা করলে Error আসবে</span>
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">userName</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">birthYear</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    Sazzad Shawon<br>
+                    2001
+                </div>
+            </div>
+
+            <p><strong>মনে রাখার নিয়ম:</strong> প্রজেক্টে সবসময় ডিফল্ট হিসেবে `const` ব্যবহার করা ভালো। কেবল যখন নিশ্চিত
+                হবে যে মানটি বদলাবে, তখনই `let` ব্যবহার করবে।</p>
+        </article>
+
+        <!-- Sub-card: console.log() -->
+        <article class="topic-section">
+            <h2>console.log() Function</h2>
+            <p><strong>`console.log()` কী এবং কেন ব্যবহার করা হয়?</strong><br>
+                `console.log()` হলো জাভাস্ক্রিপ্টের একটি বিল্ট-ইন (Built-in) ফাংশন। আমরা যখন কোড লিখি, তখন আমাদের কোড
+                সঠিকভাবে কাজ করছে কিনা, কোনো ভ্যারিয়েবলে কী ডেটা জমা আছে বা কোডে কোনো ভুল (Bug) আছে কিনা তা পরীক্ষা করার
+                জন্য ব্রাউজারের "Developer Tools Console"-এ মেসেজ বা আউটপুট প্রসেস প্রিন্ট করে দেখার দরকার হয়। এই কাজটিই
+                করে `console.log()`।</p>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">age</span> = <span class="num">25</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"User age is:"</span>, <span class="var">age</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">User age is: 25</div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 2: CONDITIONALS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ২. Conditional Statements</h1>
+
+        <!-- Sub-card: if-else -->
+        <article class="topic-section">
+            <h2>if...else Condition</h2>
+            <p><strong>Conditional Statement কী?</strong><br>
+                বাস্তব জীবনে আমরা যেমন নানা শর্তের ওপর ভিত্তি করে সিদ্ধান্ত নিই (যেমন: "যদি বৃষ্টি হয় তবে ছাতা নেব,
+                নাহলে নেব না"), প্রোগ্রামিংয়েও নির্দিষ্ট শর্ত বা কন্ডিশন সত্য নাকি মিথ্যা তার ওপর ভিত্তি করে কোডের
+                সিদ্ধান্ত বাস্তবায়নের জন্য Conditional Statement ব্যবহার করা হয়।</p>
+
+            <p><strong>কাজের ধাপসমূহ:</strong></p>
+            <ul>
+                <li><strong>if (কন্ডিশন):</strong> বন্ধনীর ভেতরের কন্ডিশনটি যদি `true` হয়, তবে শুধু এই ব্লকের কোডটি রান
+                    হবে।</li>
+                <li><strong>else if (কন্ডিশন):</strong> আগের শর্ত মিথ্যা হলে নতুন আরেকটি শর্ত পরীক্ষা করার জন্য এটি
+                    ব্যবহৃত হয়।</li>
+                <li><strong>else:</strong> উপরের কোনো শর্তই যদি সত্য না হয়, তবে বাধ্য হয়ে `else` ব্লকের কোডটি রান করবে।
+                </li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">marks</span> = <span class="num">82</span>;
+
+<span class="kw">if</span> (<span class="var">marks</span> >= <span class="num">80</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Result: A+"</span>);
+} <span class="kw">else if</span> (<span class="var">marks</span> >= <span class="num">40</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Result: Passed"</span>);
+} <span class="kw">else</span> {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Result: Failed"</span>);
+}</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">Result: A+</div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 3: LOOPS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ৩. Loops</h1>
+
+        <!-- Sub-card: Loop Concept & For Loop -->
+        <article class="topic-section">
+            <h2>Loop এর ধারণা ও For Loop</h2>
+            <p><strong>লুপ (Loop) কী এবং কাকে বলে?</strong><br>
+                সহজ কথায়, **একই কাজ বা কোড বারবার ঘুরে ঘুরে সম্পাদন করার প্রক্রিয়াকে লুপ বলে।** ধরো তোমাকে বলা হলো ১
+                থেকে ১০০ পর্যন্ত সংখ্যা প্রিন্ট করতে। তুমি যদি ১০০ বার `console.log()` লিখতে যাও, তবে তোমার সময় ও কোড
+                দুটিই নষ্ট হবে। লুপ ব্যবহার করে মাত্র ২-৩ লাইন কোড লিখেই এই পুনরাবৃত্তিমূলক কাজ সেকেন্ডের মধ্যে শেষ করা
+                যায়।</p>
+
+            <p><strong>For Loop কীভাবে কাজ করে?</strong><br>
+                যখন আমরা আগে থেকেই জানি যে লুপটি ঠিক কতবার ঘুরবে, তখন `for` লুপ ব্যবহার করা হয়। এর ৩টি অংশ থাকে:</p>
+            <ol>
+                <li><strong>Initialization (শুরু):</strong> কোথায় থেকে গণনা শুরু হবে (যেমন: `let i = 1`)।</li>
+                <li><strong>Condition (কন্ডিশন):</strong> লুপটি কতক্ষণ পর্যন্ত চলবে (যেমন: `i <= 3`)। কন্ডিশন সত্য থাকা
+                        পর্যন্ত লুপ ঘুরবে।</li>
+                <li><strong>Increment/Decrement (ধাপ):</strong> প্রতিবার ঘুরে আসার পর মান কত করে বাড়বে বা কমবে (যেমন:
+                    `i++`)।</li>
+            </ol>
+
+            <div class="code-block">
+                <pre><code><span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">1</span>; <span class="var">i</span> <= <span class="num">3</span>; <span class="var">i</span>++) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Count:"</span>, <span class="var">i</span>);
+}</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    Count: 1<br>
+                    Count: 2<br>
+                    Count: 3
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: While & Do-While Loop -->
+        <article class="topic-section">
+            <h2>While & Do-While Loop</h2>
+            <p><strong>While Loop:</strong><br>
+                যখন আমরা আগে থেকে জানি না লুপটি ঠিক কতবার ঘুরবে, কিন্তু জানি যে একটি নির্দিষ্ট শর্ত সত্য থাকা পর্যন্ত
+                ঘুরতে থাকবে, তখন `while` লুপ ব্যবহার করা হয়। এটি লুপে ঢোকার আগেই কন্ডিশন চেক করে। কন্ডিশন মিথ্যা হলে এটি
+                একবারও ঘোরে না।</p>
+
+            <p><strong>Do-While Loop:</strong><br>
+                `do-while` লুপের বিশেষত্ব হলো, এটি কন্ডিশন সত্যি হোক বা মিথ্যা হোক—**কমপক্ষে একবার অবশ্যই রান করবে।**
+                কারণ এটি কোড এক্সিকিউট করার পর শেষের দিকে কন্ডিশন পরীক্ষা করে।</p>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">num</span> = <span class="num">5</span>;
+
+<span class="cmt">// কন্ডিশন মিথ্যা (5 < 3), তাও একবার আউটপুট দেবে</span>
+<span class="kw">do</span> {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Runs at least once!"</span>);
+    <span class="var">num</span>++;
+} <span class="kw">while</span> (<span class="var">num</span> < <span class="num">3</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">Runs at least once!</div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 4: STRINGS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ৪. String & String Methods</h1>
+
+        <!-- Sub-card: String Concat -->
+        <article class="topic-section">
+            <h2>String Concatenation (জোড়া লাগানো)</h2>
+            <p><strong>String Concatenation কী?</strong><br>
+                প্রোগ্রামিংয়ের ভাষায় একাধিক ছোট ছোট শব্দ বা স্ট্রিংক জোড়া দিয়ে একটি বড় বাক্যে রূপান্তর করার প্রক্রিয়াকে
+                Concatenation বলে। জাভাস্ক্রিপ্টে এটি দুটি উপায়ে করা যায়— `+` প্লাস অপারেটর দিয়ে অথবা `concat()` মেথড
+                ব্যবহার করে।</p>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">firstName</span> = <span class="str">"Sazzad"</span>;
+<span class="kw">let</span> <span class="var">lastName</span> = <span class="str">"Shawon"</span>;
+<span class="kw">let</span> <span class="var">fullName</span> = <span class="var">firstName</span> + <span class="str">" "</span> + <span class="var">lastName</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">fullName</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">Sazzad Shawon</div>
+            </div>
+        </article>
+
+        <!-- Sub-card: includes() -->
+        <article class="topic-section">
+            <h2>String includes() Method</h2>
+            <p><strong>`includes()` মেথডের কাজ কী?</strong><br>
+                কোনো একটি বড় টেক্সট বা বাক্যের মধ্যে নির্দিষ্ট কোনো শব্দ বা বর্ণ আছে কি না, তা খুঁজে বের করার জন্য
+                `includes()` ব্যবহার করা হয়।</p>
+            <ul>
+                <li>যদি শব্দটি খুঁজে পাওয়া যায়, তবে এটি বুলিয়ান মান **`true`** দেয়।</li>
+                <li>যদি শব্দ না থাকে, তবে **`false`** দেয়।</li>
+                <li><strong>বিশেষ সতর্কবার্তা:</strong> এটি Case-sensitive। অর্থাৎ বড় হাতের অক্ষর (Capital Letter) এবং
+                    ছোট হাতের অক্ষর (Small Letter)-কে আলাদা হিসেবে ধরে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">text</span> = <span class="str">"JavaScript is awesome"</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">text</span>.<span class="func">includes</span>(<span class="str">"JavaScript"</span>)); <span class="cmt">// true</span>
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">text</span>.<span class="func">includes</span>(<span class="str">"javascript"</span>)); <span class="cmt">// false (j ছোট হাতের)</span></code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    true<br>
+                    false
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: startsWith() & endsWith() -->
+        <article class="topic-section">
+            <h2>String startsWith() & endsWith()</h2>
+            <p><strong>মেথডদ্বয়ের কাজ:</strong></p>
+            <ul>
+                <li><strong>startsWith():</strong> কোনো স্ট্রিং বা বাক্য নির্দিষ্ট কোনো শব্দ দিয়ে **শুরু হয়েছে কিনা** তা
+                    পরীক্ষা করে। যেমন: কোনো ইউজার নাম 'Mr.' দিয়ে শুরু হয়েছে কিনা দেখা।</li>
+                <li><strong>endsWith():</strong> কোনো স্ট্রিং বা বাক্য নির্দিষ্ট কোনো বর্ণ বা ফাইল এক্সটেনশন দিয়ে **শেষ
+                    হয়েছে কিনা** তা পরীক্ষা করে। যেমন: আপলোড করা ফাইলটি `.png` নাকি `.jpg` তা যাচাই করা।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">file</span> = <span class="str">"image.png"</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">file</span>.<span class="func">startsWith</span>(<span class="str">"image"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">file</span>.<span class="func">endsWith</span>(<span class="str">".jpg"</span>));</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    true<br>
+                    false
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: slice() -->
+        <article class="topic-section">
+            <h2>String slice() Method</h2>
+            <p><strong>`slice()` মেথডের কাজ কী?</strong><br>
+                একটি বড় স্ট্রিংয়ের নির্দিষ্ট কিছু অংশ কেটে বাদ দিয়ে নতুন একটি অংশ বের করে আনার জন্য `slice()` ব্যবহৃত
+                হয়। এটি মূলত দুটি প্যারামিটার গ্রহণ করে: `slice(startIndex, endIndex)`।</p>
+            <ul>
+                <li><strong>startIndex:</strong> যে ইনডেক্স নম্বর থেকে কাটা শুরু হবে।</li>
+                <li><strong>endIndex:</strong> যে ইনডেক্স নম্বরে গিয়ে কাটা থামবে (তবে লক্ষ্য রাখবে, এই endIndex পজিশনের
+                    ক্যারেক্টারটি আউটপুটে আসবে না, তার আগেরটি পর্যন্ত আসবে)।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">str</span> = <span class="str">"Hello Developer"</span>;
+
+<span class="cmt">// Index 0 (H) থেকে শুরু হয়ে Index 5-এর আগ পর্যন্ত (o) কাটবে</span>
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">str</span>.<span class="func">slice</span>(<span class="num">0</span>, <span class="num">5</span>));</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">Hello</div>
+            </div>
+        </article>
+
+        <!-- Sub-card: split() & join() -->
+        <article class="topic-section">
+            <h2>String split() & Array join()</h2>
+            <p><strong>মেথডদ্বয়ের কাজ ও ভূমিকা:</strong></p>
+            <ul>
+                <li><strong>split(separator):</strong> একটি পুরো স্ট্রিংকে ভাঙার জন্য সীমানা (Separator) নির্দিষ্ট করে
+                    দিলে, সেই অনুযায়ী এটি স্ট্রিংটিকে টুকরো টুকরো করে একটি **অ্যারে (Array)** তৈরি করে ফেলে।</li>
+                <li><strong>join(separator):</strong> এটি `split()` এর ঠিক উল্টো কাজ করে। একটি অ্যারের সব উপাদানকে
+                    নির্দিষ্ট ক্যারেক্টার দিয়ে জোড়া লাগিয়ে একটি এককের **স্ট্রিং (String)** বানিয়ে দেয়।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">words</span> = <span class="str">"HTML-CSS-JS"</span>.<span class="func">split</span>(<span class="str">"-"</span>); <span class="cmt">// - দিয়ে ভাঙবে</span>
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">words</span>);
+
+<span class="kw">let</span> <span class="var">joined</span> = <span class="var">words</span>.<span class="func">join</span>(<span class="str">" / "</span>); <span class="cmt">// / দিয়ে জোড়া লাগাবে</span>
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">joined</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    ['HTML', 'CSS', 'JS']<br>
+                    HTML / CSS / JS
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: Case Conversion -->
+        <article class="topic-section">
+            <h2>toUpperCase() & toLowerCase()</h2>
+            <p><strong>অক্ষরের রূপান্তর (Case Conversion):</strong><br>
+                ইউজারের কাছ থেকে ইনপুট নেওয়া লেখাগুলোকে সুন্দর ও সমান ফরম্যাটে নিয়ে আসার জন্য এই মেথডগুলো খুব দরকারি।
+            </p>
+            <ul>
+                <li><strong>toUpperCase():</strong> সমস্ত টেক্সট বা অক্ষরকে বড় হাতের (UPPERCASE) রূপান্তর করে।</li>
+                <li><strong>toLowerCase():</strong> সমস্ত টেক্সট বা অক্ষরকে ছোট হাতের (lowercase) রূপান্তর করে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">str</span> = <span class="str">"Hello World"</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">str</span>.<span class="func">toUpperCase</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">str</span>.<span class="func">toLowerCase</span>());</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    HELLO WORLD<br>
+                    hello world
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: Trim Methods -->
+        <article class="topic-section">
+            <h2>trim(), trimStart(), trimEnd()</h2>
+            <p><strong>Trim মেথডের ব্যবহার:</strong><br>
+                ইউজার যখন কোনো ফর্ম বা ইমেইল ইনপুট ফিল্ডে ভুলবশত শুরুতে বা শেষে অতিরিক্ত স্পেস (Whitespace) দিয়ে ফেলে,
+                তখন সেই অপ্রয়োজনীয় খালি জায়গা কেটে পরিষ্কার করার জন্য Trim মেথড ব্যবহৃত হয়।</p>
+            <ul>
+                <li><strong>trim():</strong> লেখার শুরু এবং শেষ—উভয় পাশের ফালতু স্পেস রিমুভ করে।</li>
+                <li><strong>trimStart():</strong> শুধু শুরুর দিকের স্পেস রিমুভ করে।</li>
+                <li><strong>trimEnd():</strong> শুধু শেষের দিকের স্পেস রিমুভ করে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">email</span> = <span class="str">"   shawon@gmail.com   "</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">email</span>.<span class="func">trim</span>());</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">shawon@gmail.com</div>
+            </div>
+        </article>
+
+        <!-- Sub-card: String Reverse using for...of -->
+        <article class="topic-section">
+            <h2>Reverse String using for...of Loop</h2>
+            <p><strong>স্ট্রিং উল্টো (Reverse) করার লজিক:</strong><br>
+                কোনো একটি শব্দকে উল্টো করে সাজানোর জন্য লুপের সাহায্য নেওয়া যায়। `for...of` লুপ সরাসরি স্ট্রিংয়ের
+                প্রতিটি অক্ষরের ভেতর দিয়ে ঘোরে। লুপের মধ্যে নতুন ক্যারেক্টারকে আগের জমানো স্ট্রিংয়ের **সামনে বসিয়ে
+                দিলে** শব্দটি আস্তে আস্তে উল্টো হয়ে যায়।</p>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">originalStr</span> = <span class="str">"Hello"</span>;
+<span class="kw">let</span> <span class="var">reversedStr</span> = <span class="str">""</span>;
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">char</span> <span class="kw">of</span> <span class="var">originalStr</span>) {
+    <span class="cmt">// নতুন ক্যারেক্টারকে সামনে যুক্ত করছি</span>
+    <span class="var">reversedStr</span> = <span class="var">char</span> + <span class="var">reversedStr</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">reversedStr</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">olleH</div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 5: ARRAYS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ৫. Array & Array Methods</h1>
+
+        <!-- Sub-card: push, pop, shift, unshift -->
+        <article class="topic-section">
+            <h2>push(), pop(), shift(), unshift()</h2>
+            <p><strong>অ্যারেতে উপাদান যোগ ও মোছার ৪টি মূল মেথড:</strong><br>
+                অ্যারে (Array) হলো অনেকগুলো ডেটার একটি লিস্ট। এই লিস্টের ডাটা আপডেট করতে এই ৪টি মেথড ব্যবহৃত হয়:</p>
+            <ul>
+                <li><strong>push():</strong> অ্যারের **শেষের দিকে** নতুন উপাদান যোগ করে।</li>
+                <li><strong>pop():</strong> অ্যারের **শেষের উপাদানটিকে** রিমুভ বা মুছে ফেলে।</li>
+                <li><strong>unshift():</strong> অ্যারের **শুরুতে** নতুন উপাদান যোগ করে।</li>
+                <li><strong>shift():</strong> অ্যারের **প্রথম উপাদানটিকে** রিমুভ বা মুছে ফেলে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">nums</span> = [<span class="num">20</span>, <span class="num">30</span>];
+
+<span class="var">nums</span>.<span class="func">push</span>(<span class="num">40</span>);    <span class="cmt">// [20, 30, 40]</span>
+<span class="var">nums</span>.<span class="func">unshift</span>(<span class="num">10</span>); <span class="cmt">// [10, 20, 30, 40]</span>
+<span class="var">nums</span>.<span class="func">pop</span>();       <span class="cmt">// [10, 20, 30]</span>
+<span class="var">nums</span>.<span class="func">shift</span>();     <span class="cmt">// [20, 30]</span>
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">nums</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">[20, 30]</div>
+            </div>
+        </article>
+
+        <!-- Sub-card: indexOf, includes, Array.isArray -->
+        <article class="topic-section">
+            <h2>indexOf(), includes(), Array.isArray()</h2>
+            <p><strong>অ্যারের তথ্য অনুসন্ধানের মেথডসমূহ:</strong></p>
+            <ul>
+                <li><strong>Array.isArray():</strong> একটি ভ্যারিয়েবল আসলেই একটি অ্যারে কিনা তা চেক করে (`true`/`false`
+                    দেয়)।</li>
+                <li><strong>indexOf():</strong> কোনো নির্দিষ্ট উপাদান অ্যারের কত নম্বর ইনডেক্সে আছে তা বের করে (খুঁজে না
+                    পেলে `-1` দেয়)।</li>
+                <li><strong>includes():</strong> কোনো উপাদান অ্যারেতে আছে কি না তা সরাসরি সত্য/মিথ্যা দিয়ে জানায়।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">fruits</span> = [<span class="str">'Apple'</span>, <span class="str">'Mango'</span>, <span class="str">'Banana'</span>];
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">fruits</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">fruits</span>.<span class="func">indexOf</span>(<span class="str">'Mango'</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">fruits</span>.<span class="func">includes</span>(<span class="str">'Orange'</span>));</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    true<br>
+                    1<br>
+                    false
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: splice() -->
+        <article class="topic-section">
+            <h2>Array splice() Method</h2>
+            <p><strong>`splice()` মেথডের ক্ষমতা ও ব্যবহার:</strong><br>
+                `splice()` অ্যারের যেকোনো পজিশন বা মাঝখান থেকে উপাদান ডিলিট করতে, নতুন উপাদান ঢোকাতে বা পরিবর্তন করতে
+                ব্যবহৃত হয়। এটি মূল অ্যারেটিকে সরাসরি পরিবর্তন (Mutate) করে ফেলে।</p>
+            <p><strong>সিনট্যাক্স:</strong> `splice(startIndex, deleteCount, item1, item2...)`</p>
+            <ul>
+                <li><strong>startIndex:</strong> কত নম্বর ইনডেক্স থেকে কাজ শুরু হবে।</li>
+                <li><strong>deleteCount:</strong> সেখান থেকে কয়টি উপাদান মুছে ফেলা হবে।</li>
+                <li><strong>items:</strong> মুছে ফেলার জায়গায় নতুন কোন উপাদানগুলো বসবে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">numbers</span> = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>];
+
+<span class="cmt">// index 1 থেকে 2টি আইটেম কেটে সেখানে 80 ও 100 বসাবে</span>
+<span class="var">numbers</span>.<span class="func">splice</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">80</span>, <span class="num">100</span>);
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">numbers</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">[10, 80, 100, 40, 50]</div>
+            </div>
+        </article>
+
+        <!-- Sub-card: Array Sorting -->
+        <article class="topic-section">
+            <h2>Array Sorting (Ascending & Descending)</h2>
+            <p><strong>অ্যারে সর্টিং বা সাজানো:</strong><br>
+                অ্যারের ডাটাগুলোকে ছোট থেকে বড় (Ascending) বা বড় থেকে ছোট (Descending) সাজাতে `sort()` ব্যবহার করা হয়।
+                তবে সংখ্যার ক্ষেত্রে সরাসরি `sort()` ব্যবহার করলে ভুল আউটপুট আসে (কারণ এটি টেক্সট হিসেবে তুলনা করে)। তাই
+                সঠিক নিয়মে সাজানোর জন্য এর ভেতর একটি **Compare Function `(a, b)`** দিতে হয়।</p>
+            <ul>
+                <li>`a - b` দিলে **ছোট থেকে বড়** সাজায়।</li>
+                <li>`b - a` দিলে **বড় থেকে ছোট** সাজায়।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">scores</span> = [<span class="num">40</span>, <span class="num">100</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">25</span>];
+
+<span class="cmt">// Ascending Order (ছোট থেকে বড়)</span>
+<span class="var">scores</span>.<span class="func">sort</span>((<span class="var">a</span>, <span class="var">b</span>) => <span class="var">a</span> - <span class="var">b</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Ascending:"</span>, <span class="var">scores</span>);
+
+<span class="cmt">// Descending Order (বড় থেকে ছোট)</span>
+<span class="var">scores</span>.<span class="func">sort</span>((<span class="var">a</span>, <span class="var">b</span>) => <span class="var">b</span> - <span class="var">a</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Descending:"</span>, <span class="var">scores</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    Ascending: [1, 5, 25, 40, 100]<br>
+                    Descending: [100, 40, 25, 5, 1]
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: Reversing Array using Loop -->
+        <article class="topic-section">
+            <h2>Reversing Array Using Loops (Problem Solving)</h2>
+            <p><strong>নিজে লজিক তৈরি করে অ্যারে উল্টো করা:</strong><br>
+                বিল্ট-ইন `reverse()` মেথড ব্যবহার না করে লুপের লজিক দিয়ে কীভাবে অ্যারে উল্টো করবে, তার দুটি জনপ্রিয়
+                পদ্ধতি নিচে দেওয়া হলো:</p>
+            <ul>
+                <li><strong>পদ্ধতি ১:</strong> `for...of` লুপ চালিয়ে `unshift()` দিয়ে প্রতিটি এলিমেন্ট নতুন অ্যারের
+                    সামনে ঠেলে দেওয়া।</li>
+                <li><strong>পদ্ধতি ২:</strong> সাধারণ `for` লুপ অ্যারের শেষ ইনডেক্স থেকে উল্টো দিকে চালিয়ে নতুন অ্যারেতে
+                    `push()` করা।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">array</span> = [<span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>, <span class="num">60</span>, <span class="num">70</span>];
+
+<span class="cmt">// Logic 1: using for...of loop and unshift()</span>
+<span class="kw">let</span> <span class="var">vec</span> = [];
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">arr</span> <span class="kw">of</span> <span class="var">array</span>) {
+    <span class="var">vec</span>.<span class="func">unshift</span>(<span class="var">arr</span>);
+}
+
+<span class="cmt">// Logic 2: using basic for loop from backwards</span>
+<span class="kw">let</span> <span class="var">vec1</span> = [];
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="var">array</span>.<span class="var">length</span> - <span class="num">1</span>; <span class="var">i</span> >= <span class="num">0</span>; <span class="var">i</span>--) {
+    <span class="var">vec1</span>.<span class="func">push</span>(<span class="var">array</span>[<span class="var">i</span>]);
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Reversed Result:"</span>, <span class="var">vec</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">Reversed Result: [70, 60, 50, 40, 30, 20]</div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 6: OBJECTS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ৬. Objects & Object Methods</h1>
+
+        <!-- Sub-card: Object Access & Modify -->
+        <article class="topic-section">
+            <h2>Object Concept, Accessing & Modifying</h2>
+            <p><strong>অবজেক্ট (Object) কী এবং কাকে বলে?</strong><br>
+                অবজেক্ট হলো একাধিক প্রোপার্টি বা তথ্যের সমাহার, যা **Key: Value** জোড়া (Pair) হিসেবে জমা থাকে। বাস্তব
+                জীবনের কোনো জিনিসকে (যেমন: মোবাইল, গাড়ি, মানুষ) কোডে প্রকাশ করার জন্য অবজেক্ট ব্যবহার করা হয়।</p>
+            <p><strong>প্রোপার্টি দেখার ও পরিবর্তন করার দুটি উপায়:</strong></p>
+            <ul>
+                <li><strong>Dot Notation (`object.property`):</strong> এটি সহজ ও জনপ্রিয় পদ্ধতি।</li>
+                <li><strong>Bracket Notation (`object['property']`):</strong> প্রোপার্টির নামে মাঝখানে স্পেস থাকলে বা
+                    কোনো ভ্যারিয়েবলের মাধ্যমে এক্সেস করতে চাইলে এটি বাধ্য হয়ে ব্যবহার করতে হয়।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">mobile</span> = {
+    <span class="var">brand</span>: <span class="str">'realme'</span>,
+    <span class="var">color</span>: <span class="str">'white'</span>,
+    <span class="var">price</span>: <span class="str">'20k'</span>,
+    <span class="str">'mobile user name'</span>: <span class="str">'shawon'</span>
+};
+
+<span class="cmt">// Modifying values</span>
+<span class="var">mobile</span>.<span class="var">price</span> = <span class="str">'30k'</span>;
+<span class="var">mobile</span>[<span class="str">'mobile user name'</span>] = <span class="str">'sazzadd'</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">mobile</span>.<span class="var">brand</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">mobile</span>[<span class="str">'mobile user name'</span>]);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    realme<br>
+                    sazzadd
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: Object Keys, Values, Delete, Entries -->
+        <article class="topic-section">
+            <h2>Object.keys(), Object.values(), delete & entries</h2>
+            <p><strong>অবজেক্টের বিল্ট-ইন মেথডসমূহ:</strong></p>
+            <ul>
+                <li><strong>Object.keys(obj):</strong> অবজেক্টের শুধু সমস্ত Key বা নামগুলোকে একটি অ্যারে হিসেবে রিটার্ন
+                    করে।</li>
+                <li><strong>Object.values(obj):</strong> অবজেক্টের শুধু সমস্ত Value বা মানগুলোকে একটি অ্যারে হিসেবে নিয়ে
+                    আসে।</li>
+                <li><strong>delete obj.prop:</strong> অবজেক্টের নির্দিষ্ট কোনো প্রোপার্টি চিরতরে মুছে ফেলে।</li>
+                <li><strong>Object.entries(obj):</strong> অবজেক্টের Key এবং Value-কে একসাথে ২-ডি (2D) অ্যারে জোড়ায়
+                    পরিবর্তন করে।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">mobile</span> = { <span class="var">brand</span>: <span class="str">'realme'</span>, <span class="var">color</span>: <span class="str">'white'</span>, <span class="var">price</span>: <span class="str">'30k'</span> };
+
+<span class="kw">const</span> <span class="var">keys</span> = <span class="obj">Object</span>.<span class="func">keys</span>(<span class="var">mobile</span>);
+<span class="kw">const</span> <span class="var">values</span> = <span class="obj">Object</span>.<span class="func">values</span>(<span class="var">mobile</span>);
+
+<span class="kw">delete</span> <span class="var">mobile</span>.<span class="var">color</span>; <span class="cmt">// Property Delete</span>
+
+<span class="kw">let</span> <span class="var">pair</span> = <span class="obj">Object</span>.<span class="func">entries</span>(<span class="var">mobile</span>);
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Keys:"</span>, <span class="var">keys</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Entries:"</span>, <span class="var">pair</span>);</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    Keys: ['brand', 'color', 'price']<br>
+                    Entries: [['brand', 'realme'], ['price', '30k']]
+                </div>
+            </div>
+        </article>
+
+        <!-- Sub-card: for...in Loop on Objects -->
+        <article class="topic-section">
+            <h2>for...in Loop on Objects</h2>
+            <p><strong>অবজেক্টে লুপ চালানোর নিয়ম:</strong><br>
+                অ্যারেতে যেমন সাধারণ লুপ চালানো যায়, অবজেক্টের ওপর তা চালানো যায় না। অবজেক্টের প্রতিটি **Key এবং
+                Value-এর ওপর লুপ চালাতে হলে `for...in` লুপ ব্যবহার করতে হয়।** লুপের মধ্যে ডায়নামিক ভ্যালু পাওয়ার জন্য
+                ব্র্যাকেট নোটেশন `obj[key]` ব্যবহার করা বাধ্যতামূলক।</p>
+
+            <div class="code-block">
+                <pre><code><span class="kw">let</span> <span class="var">student</span> = {
+    <span class="var">class</span>: <span class="str">'5th'</span>,
+    <span class="var">people</span>: <span class="num">20</span>,
+    <span class="var">roll</span>: [<span class="num">10</span>, <span class="num">20</span>, <span class="num">49</span>, <span class="num">50</span>]
+};
+
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">key</span> <span class="kw">in</span> <span class="var">student</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">key</span>, <span class="str">":"</span>, <span class="var">student</span>[<span class="var">key</span>]);
+}</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    class : 5th<br>
+                    people : 20<br>
+                    roll : [10, 20, 49, 50]
+                </div>
+            </div>
+        </article>
+
+        <!-- ==================== TOPIC 7: FUNCTIONS ==================== -->
+        <h1 class="category-title" style="margin-top: 50px;">📌 ৭. Functions</h1>
+
+        <!-- Sub-card: Functions Syntax -->
+        <article class="topic-section">
+            <h2>JavaScript Functions (Regular vs Arrow)</h2>
+            <p><strong>ফাংশন (Function) কী এবং কাকে বলে?</strong><br>
+                ফাংশন হলো কোনো নির্দিষ্ট কাজ সম্পাদন করার জন্য পুনরায় ব্যবহারযোগ্য (Reusable) একটি কোড ব্লক। কোড বারবার
+                না লিখে একবার ফাংশন বানিয়ে রাখলে প্রয়োজন অনুযায়ী যতবার খুশি কল (Call) করে কাজ করানো যায়।</p>
+
+            <p><strong>ফাংশনের সিনট্যাক্স:</strong></p>
+            <ul>
+                <li><strong>Regular Function:</strong> জাভাস্ক্রিপ্টের ট্র্যাডিশনাল বা সনাতন পদ্ধতির ফাংশন।</li>
+                <li><strong>Arrow Function (ES6):</strong> আধুনিক জাভাস্ক্রিপ্টের সংক্ষিপ্ত ও ক্লিন সিনট্যাক্স যুক্ত
+                    ফাংশন।</li>
+            </ul>
+
+            <div class="code-block">
+                <pre><code><span class="cmt">// Regular Function</span>
+<span class="kw">function</span> <span class="func">add</span>(<span class="var">a</span>, <span class="var">b</span>) {
+    <span class="kw">return</span> <span class="var">a</span> + <span class="var">b</span>;
+}
+
+<span class="cmt">// Arrow Function (Modern ES6)</span>
+<span class="kw">const</span> <span class="func">multiply</span> = (<span class="var">a</span>, <span class="var">b</span>) => <span class="var">a</span> * <span class="var">b</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Add:"</span>, <span class="func">add</span>(<span class="num">10</span>, <span class="num">20</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Multiply:"</span>, <span class="func">multiply</span>(<span class="num">5</span>, <span class="num">4</span>));</code></pre>
+            </div>
+
+            <div class="output-box">
+                <div class="output-title">Output</div>
+                <div class="output-content">
+                    Add: 30<br>
+                    Multiply: 20
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
