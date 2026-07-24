@@ -274,3 +274,125 @@ li code {
         font-size: 14px;
     }
 }
+
+/* ===================================================
+   📱 MOBILE & TABLET RESPONSIVE FIX (Font & Spacing)
+   =================================================== */
+
+/* ১. ছোট স্ক্রিন বা মোবাইলের জন্য মূল সাইজ অ্যাডজাস্টমেন্ট (Max Width: 768px) */
+@media screen and (max-width: 768px) {
+
+    /* পুরো পেজের মূল ফন্ট সাইজ বাড়াতে */
+    body {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    /* কনটেইনারের সাইড প্যাডিং কমানো যাতে লেখা ছড়ানোর জায়গা পায় */
+    .content-area,
+    main {
+        width: 100% !important;
+        padding: 12px !important;
+        margin: 0 auto !important;
+    }
+
+    /* ক্যাটাগরি ও মেইন হেডিং বড় এবং স্পষ্ট করা */
+    .category-title,
+    h1 {
+        font-size: 22px !important;
+        line-height: 1.4 !important;
+        margin-top: 30px !important;
+        margin-bottom: 15px !important;
+    }
+
+    /* প্রতিটি কার্ড বা সাব-সেকশনের ভেতরের প্যাডিং */
+    .topic-section {
+        padding: 16px !important;
+        margin-bottom: 20px !important;
+        border-radius: 10px !important;
+    }
+
+    /* টপিক হেডিং (h2, h3) ফন্ট সাইজ */
+    .topic-section h2 {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+    }
+
+    .topic-section h3 {
+        font-size: 16px !important;
+    }
+
+    /* প্যারাগ্রাফ, লিস্ট এবং সাধারণ লেখার সাইজ */
+    p,
+    li,
+    span,
+    code {
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* কোড ব্লক রেসপন্সিভ ও স্ক্রোলযোগ্য করা */
+    .code-block {
+        padding: 12px !important;
+        border-radius: 8px !important;
+        overflow-x: auto !important;
+        /* কোড যেন স্ক্রিনের বাইরে না যায় */
+    }
+
+    .code-block pre code {
+        font-size: 14px !important;
+        /* প্রফেশনাল কোড ফন্ট সাইজ */
+        font-family: 'Fira Code', monospace !important;
+    }
+
+    /* আউটপুট বক্সের লেখা বড় ও স্পষ্ট করা */
+    .output-box {
+        padding: 12px !important;
+        margin-top: 12px !important;
+    }
+
+    .output-title {
+        font-size: 13px !important;
+    }
+
+    .output-content {
+        font-size: 14px !important;
+    }
+
+    /* হেডার সেকশন রেসপন্সিভ */
+    .main-header {
+        padding: 15px !important;
+    }
+
+    .main-header h1 {
+        font-size: 20px !important;
+    }
+
+    .main-header p {
+        font-size: 13px !important;
+    }
+}
+
+/* ২. খুব ছোট স্ক্রিনের মোবাইল (Max Width: 480px) */
+@media screen and (max-width: 480px) {
+    body {
+        font-size: 15px;
+    }
+
+    .category-title {
+        font-size: 20px !important;
+    }
+
+    .topic-section h2 {
+        font-size: 17px !important;
+    }
+
+    p,
+    li {
+        font-size: 14px !important;
+    }
+
+    .code-block pre code {
+        font-size: 13px !important;
+    }
+}
