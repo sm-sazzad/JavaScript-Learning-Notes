@@ -715,6 +715,458 @@
             </div>
         </article>
 
+
+        <!-- ==================== DAILY ENTRY: PROBLEM SOLVING ==================== -->
+        <section class="daily-entry">
+
+            <h1 class="category-title" style="margin-top: 10px;">📌 Problem Solving Exercises (16 Problems)</h1>
+
+            <div class="accordion-container">
+
+                <!-- Problem A-01 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-01 — Largest & Smallest in an Array</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> অ্যারের সবচেয়ে বড় এবং ছোট সংখ্যা খুঁজে বের করার ফাংশন।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">largestSmallest</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>) !== <span class="kw">true</span>) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+
+    <span class="kw">let</span> <span class="var">min</span> = <span class="var">arr</span>[<span class="num">0</span>];
+    <span class="kw">let</span> <span class="var">max</span> = <span class="var">arr</span>[<span class="num">0</span>];
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">x</span> !== <span class="str">"number"</span>) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+        <span class="kw">if</span> (<span class="var">x</span> > <span class="var">max</span>) <span class="var">max</span> = <span class="var">x</span>;
+        <span class="kw">if</span> (<span class="var">x</span> < <span class="var">min</span>) <span class="var">min</span> = <span class="var">x</span>;
+    }
+    <span class="kw">return</span> [<span class="var">max</span>, <span class="var">min</span>];
+}
+
+<span class="kw">const</span> <span class="var">Numbers</span> = [<span class="num">45</span>, <span class="num">12</span>, <span class="num">89</span>, <span class="num">3</span>, <span class="num">67</span>];
+<span class="kw">let</span> <span class="var">result</span> = <span class="func">largestSmallest</span>(<span class="var">Numbers</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">`Maximum: ${<span class="var">result</span>[<span class="num">0</span>]}, Minimum: ${<span class="var">result</span>[<span class="num">1</span>]}`</span>);</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">Maximum: 89, Minimum: 3</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-02 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-02 — Word Position Filter</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> বাক্যের শুধু ইভেন (জোড়) পজিশনের শব্দগুলোকে নিয়ে নতুন বাক্য তৈরি করা।
+                        </p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">filterEvenPositionWords</span>(<span class="var">str</span>) {
+    <span class="kw">let</span> <span class="var">strArr</span> = <span class="var">str</span>.<span class="func">split</span>(<span class="str">" "</span>);
+    <span class="kw">let</span> <span class="var">filterWord</span> = [];
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">strArr</span>.<span class="var">length</span>; <span class="var">i</span> += <span class="num">2</span>) {
+        <span class="var">filterWord</span>.<span class="func">push</span>(<span class="var">strArr</span>[<span class="var">i</span>]);
+    }
+    <span class="kw">return</span> <span class="var">filterWord</span>.<span class="func">join</span>(<span class="str">" "</span>);
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">filterEvenPositionWords</span>(<span class="str">'The quick brown fox jumps'</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">The brown jumps</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-03 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-03 — Weekly Steps Summary</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> সারা সপ্তাহের মোট স্টেপ যোগ করে লক্ষ্য (৫০,০০০) পূরণ হয়েছে কিনা চেক
+                            করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">weeklyStepsSummary</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+    <span class="kw">let</span> <span class="var">total</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">x</span> !== <span class="str">"number"</span>) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+        <span class="var">total</span> += <span class="var">x</span>;
+    }
+    <span class="kw">return</span> { <span class="var">totalSteps</span>: <span class="var">total</span>, <span class="var">goalReached</span>: <span class="var">total</span> >= <span class="num">50000</span> };
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">weeklyStepsSummary</span>([<span class="num">8000</span>, <span class="num">7500</span>, <span class="num">9200</span>, <span class="num">6000</span>, <span class="num">10000</span>, <span class="num">5500</span>, <span class="num">4000</span>]));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ totalSteps: 50200, goalReached: true }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-04 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-04 — Palindrome Checker</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> কোনো শব্দ সোজা ও উল্টো করে পড়লে একই থাকে কিনা যাচাই করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">isPalindrom</span>(<span class="var">str</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">str</span> !== <span class="str">"string"</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">return</span> <span class="var">str</span>.<span class="func">split</span>(<span class="str">''</span>).<span class="func">reverse</span>().<span class="func">join</span>(<span class="str">''</span>) === <span class="var">str</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isPalindrom</span>(<span class="str">"madam"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isPalindrom</span>(<span class="str">"hero"</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">true<br>false</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-05 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-05 — Count Vowels in a String</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> একটি স্ট্রিং বা বাক্যে কতগুলো ভাওয়েল (a, e, i, o, u) আছে তা গণনা করা।
+                        </p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">countVowels</span>(<span class="var">str</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">str</span> !== <span class="str">"string"</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">count</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">str</span>) {
+        <span class="kw">let</span> <span class="var">lower</span> = <span class="var">x</span>.<span class="func">toLowerCase</span>();
+        <span class="kw">if</span> ([<span class="str">'a'</span>, <span class="str">'e'</span>, <span class="str">'i'</span>, <span class="str">'o'</span>, <span class="str">'u'</span>].<span class="func">includes</span>(<span class="var">lower</span>)) <span class="var">count</span>++;
+    }
+    <span class="kw">return</span> <span class="var">count</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">countVowels</span>(<span class="str">'Hello World'</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">3</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-06 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-06 — Remove Duplicate Values</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> অ্যারে থেকে ডুপ্লিকেট বা পুনরাবৃত্তি হওয়া উপাদানগুলো বাদ দেওয়া।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">removeDuplicates</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">cleanArr</span> = [];
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="kw">if</span> (!<span class="var">cleanArr</span>.<span class="func">includes</span>(<span class="var">x</span>)) <span class="var">cleanArr</span>.<span class="func">push</span>(<span class="var">x</span>);
+    }
+    <span class="kw">return</span> <span class="var">cleanArr</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">removeDuplicates</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">4</span>, <span class="num">5</span>]));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">[1, 2, 3, 4, 5]</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-07 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-07 — Student Report Card Generator</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> শিক্ষার্থীর মার্কস হিসেব করে মোট নম্বর, গড় ও গ্রেড সহ অবজেক্ট তৈরি
+                            করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">generateReportCard</span>(<span class="var">student</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">student</span> !== <span class="str">'object'</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">total</span> = <span class="var">student</span>.<span class="var">bangla</span> + <span class="var">student</span>.<span class="var">math</span> + <span class="var">student</span>.<span class="var">english</span>;
+    <span class="kw">let</span> <span class="var">avg</span> = <span class="var">total</span> / <span class="num">3</span>;
+    <span class="kw">let</span> <span class="var">grade</span> = <span class="var">avg</span> >= <span class="num">90</span> ? <span class="str">"A+"</span> : <span class="var">avg</span> >= <span class="num">80</span> ? <span class="str">"A"</span> : <span class="var">avg</span> >= <span class="num">70</span> ? <span class="str">"B"</span> : <span class="str">"F"</span>;
+    <span class="kw">return</span> { <span class="var">name</span>: <span class="var">student</span>.<span class="var">name</span>, <span class="var">total</span>, <span class="var">average</span>: <span class="var">avg</span>, <span class="var">grade</span> };
+}
+
+<span class="kw">let</span> <span class="var">student</span> = { <span class="var">name</span>: <span class="str">'Ayan'</span>, <span class="var">bangla</span>: <span class="num">78</span>, <span class="var">english</span>: <span class="num">85</span>, <span class="var">math</span>: <span class="num">92</span> };
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">generateReportCard</span>(<span class="var">student</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ name: 'Ayan', total: 255, average: 85, grade: 'A' }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-08 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-08 — Leap Year Checker</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> কোনো নির্দিষ্ট সাল লিপ-ইয়ার (অধিবর্ষ) কিনা পরীক্ষা করার লজিক।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">isLeapYear</span>(<span class="var">Year</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">Year</span> !== <span class="str">"number"</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">return</span> (<span class="var">Year</span> % <span class="num">4</span> === <span class="num">0</span> && <span class="var">Year</span> % <span class="num">100</span> !== <span class="num">0</span>) || <span class="var">Year</span> % <span class="num">400</span> === <span class="num">0</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isLeapYear</span>(<span class="num">2024</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isLeapYear</span>(<span class="num">1900</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">true<br>false</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem A-09 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">A-09 — Email Domain Analyzer</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> টেক্সট থেকে ইমেইল ব্যাকগ্রাউন্ড অ্যানালাইসিস করা এবং দীর্ঘতম ডোমেইন
+                            খুঁজে বের করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">analyzeEmailDomains</span>(<span class="var">str</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">str</span> !== <span class="str">'string'</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">count</span> = <span class="num">0</span>, <span class="var">longest</span> = <span class="str">""</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">str</span>.<span class="func">split</span>(<span class="str">" "</span>)) {
+        <span class="kw">if</span> (<span class="var">x</span>.<span class="func">includes</span>(<span class="str">"@"</span>)) {
+            <span class="var">count</span>++;
+            <span class="kw">let</span> <span class="var">domain</span> = <span class="var">x</span>.<span class="func">split</span>(<span class="str">"@"</span>)[<span class="num">1</span>];
+            <span class="kw">if</span> (<span class="var">domain</span>.<span class="var">length</span> > <span class="var">longest</span>.<span class="var">length</span>) <span class="var">longest</span> = <span class="var">domain</span>;
+        }
+    }
+    <span class="kw">return</span> { <span class="var">countEmail</span>: <span class="var">count</span>, <span class="var">longestDomain</span>: <span class="var">longest</span> };
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">analyzeEmailDomains</span>(<span class="str">"Contact support@gmail.com admin@yahoo.com info@programminghero.com"</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ countEmail: 3, longestDomain: 'programminghero.com' }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-01 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-01 — Sum of Digits</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> যেকোনো সংখ্যার ভেতরের অংকগুলোর (Digits) যোগফল বের করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">sumOfDigit</span>(<span class="var">nam</span>) {
+    <span class="kw">let</span> <span class="var">strNam</span> = <span class="var">nam</span>.<span class="func">toString</span>();
+    <span class="kw">let</span> <span class="var">sum</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">strNam</span>) <span class="var">sum</span> += <span class="obj">Number</span>(<span class="var">x</span>);
+    <span class="kw">return</span> <span class="var">sum</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">sumOfDigit</span>(<span class="num">1234</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">10</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-02 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-02 — Running Total Generator</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> পর্যায়ক্রমিক যোগফল (Cumulative Sum) তৈরি করে অ্যারে রিটার্ন করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">runningTotal</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">cumulativeSum</span> = [], <span class="var">sum</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="var">sum</span> += <span class="var">x</span>;
+        <span class="var">cumulativeSum</span>.<span class="func">push</span>(<span class="var">sum</span>);
+    }
+    <span class="kw">return</span> <span class="var">cumulativeSum</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">runningTotal</span>([<span class="num">100</span>, <span class="num">50</span>, <span class="num">25</span>]));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">[100, 150, 175]</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-03 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-03 — Reverse Each Word in a Sentence</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> বাক্যের ভেতরের প্রতিটি শব্দকে তার নিজস্ব স্থানে উল্টো করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">reverseEachWord</span>(<span class="var">str</span>) {
+    <span class="kw">let</span> <span class="var">reverseA</span> = <span class="var">str</span>.<span class="func">split</span>(<span class="str">" "</span>);
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">reverseA</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+        <span class="var">reverseA</span>[<span class="var">i</span>] = <span class="var">reverseA</span>[<span class="var">i</span>].<span class="func">split</span>(<span class="str">''</span>).<span class="func">reverse</span>().<span class="func">join</span>(<span class="str">''</span>);
+    }
+    <span class="kw">return</span> <span class="var">reverseA</span>.<span class="func">join</span>(<span class="str">" "</span>);
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">reverseEachWord</span>(<span class="str">'Hero is strong'</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">oreH si gnorts</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-04 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-04 — Second Largest Number</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> কোনো অ্যারে থেকে ২য় বড় সংখ্যাটি খুঁজে বের করার অ্যালগরিদম।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">secondLargest</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">max</span> = -<span class="obj">Infinity</span>, <span class="var">second</span> = -<span class="obj">Infinity</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">num</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="kw">if</span> (<span class="var">num</span> > <span class="var">max</span>) { <span class="var">second</span> = <span class="var">max</span>; <span class="var">max</span> = <span class="var">num</span>; }
+        <span class="kw">else if</span> (<span class="var">num</span> > <span class="var">second</span> && <span class="var">num</span> !== <span class="var">max</span>) <span class="var">second</span> = <span class="var">num</span>;
+    }
+    <span class="kw">return</span> <span class="var">second</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">secondLargest</span>([<span class="num">45</span>, <span class="num">12</span>, <span class="num">89</span>, <span class="num">3</span>, <span class="num">67</span>]));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">67</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-05 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-05 — Count Even & Odd in an Array</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> অ্যারেতে জোড় (Even) এবং বিজোড় (Odd) সংখ্যার পরিমাণ আলাদা করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">countEvenOdd</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">even</span> = <span class="num">0</span>, <span class="var">odd</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">arr</span>) {
+        <span class="kw">if</span> (<span class="var">x</span> % <span class="num">2</span> === <span class="num">0</span>) <span class="var">even</span>++;
+        <span class="kw">else</span> <span class="var">odd</span>++;
+    }
+    <span class="kw">return</span> { <span class="var">even</span>, <span class="var">odd</span> };
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">countEvenOdd</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ even: 2, odd: 3 }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-06 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-06 — Employee Salary Slip</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> মূল বেতন, বোনাস ও ট্যাক্স হিসেব করে নিট স্যালারি বের করা।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">generateSalarySlip</span>(<span class="var">employee</span>) {
+    <span class="kw">let</span> <span class="var">netSalary</span> = (<span class="var">employee</span>.<span class="var">basicSalary</span> + <span class="var">employee</span>.<span class="var">bonus</span>) - <span class="var">employee</span>.<span class="var">tax</span>;
+    <span class="kw">return</span> { <span class="var">name</span>: <span class="var">employee</span>.<span class="var">name</span>, <span class="var">netSalary</span> };
+}
+
+<span class="kw">const</span> <span class="var">emp</span> = { <span class="var">name</span>: <span class="str">'Karim'</span>, <span class="var">basicSalary</span>: <span class="num">30000</span>, <span class="var">bonus</span>: <span class="num">5000</span>, <span class="var">tax</span>: <span class="num">2000</span> };
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">generateSalarySlip</span>(<span class="var">emp</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ name: 'Karim', netSalary: 33000 }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Problem B-07 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">B-07 — Character Frequency Counter</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> কোনো শব্দে কোন অক্ষরটি কতবার এসেছে তা গণনার জন্য অবজেক্ট ম্যাপ করা।
+                        </p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">charFrequency</span>(<span class="var">str</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">str</span> !== <span class="str">'string'</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">let</span> <span class="var">charObj</span> = {};
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">str</span>) {
+        <span class="var">charObj</span>[<span class="var">x</span>] = (<span class="var">charObj</span>[<span class="var">x</span>] || <span class="num">0</span>) + <span class="num">1</span>;
+    }
+    <span class="kw">return</span> <span class="var">charObj</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">charFrequency</span>(<span class="str">'hello'</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ h: 1, e: 1, l: 2, o: 1 }</div>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
     </main>
 
     <script src="script.js"></script>

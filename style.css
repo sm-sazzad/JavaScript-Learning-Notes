@@ -250,9 +250,103 @@ li code {
 }
 
 .output-content {
-    color: var(--text-color);
+    color: #ffffff !important;
     font-weight: 500;
 }
+
+/* ===================================================
+   📂 ACCORDION STYLING (FOR PROBLEMS SECTION)
+   =================================================== */
+
+.accordion-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* Accordion Card Container */
+.accordion-item {
+    background: #1e1e2e;
+    /* dark theme card background */
+    border: 1px solid #313244;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Accordion Header / Clickable Area */
+.accordion-header {
+    padding: 16px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #cdd6f4;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    /* Default HTML arrow সরানো */
+    user-select: none;
+    transition: background 0.2s ease;
+}
+
+/* Hide native summary marker in Webkit/Firefox */
+.accordion-header::-webkit-details-marker {
+    display: none;
+}
+
+/* Hover Effect */
+.accordion-header:hover {
+    background-color: #2b2b3f;
+    color: #89b4fa;
+}
+
+/* Title Font */
+.prob-title {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+}
+
+/* Icon Animation on Open */
+.accordion-header .icon {
+    font-size: 12px;
+    transition: transform 0.3s ease;
+}
+
+.accordion-item[open] .accordion-header .icon {
+    transform: rotate(180deg);
+}
+
+.accordion-item[open] .accordion-header {
+    background-color: #2b2b3f;
+    border-bottom: 1px solid #313244;
+    color: #89b4fa;
+}
+
+/* Accordion Body / Expand Area */
+.accordion-body {
+    padding: 20px;
+    background-color: #181825;
+}
+
+.accordion-body p {
+    margin-bottom: 12px;
+    color: #a6adc8;
+}
+
+/* Mobile Responsive adjustment for Accordion */
+@media screen and (max-width: 768px) {
+    .accordion-header {
+        padding: 14px 15px !important;
+        font-size: 14px !important;
+    }
+
+    .accordion-body {
+        padding: 14px !important;
+    }
+}
+
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
