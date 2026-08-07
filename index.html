@@ -1167,6 +1167,1701 @@
             </div>
         </section>
 
+        <!-- ==================== DAILY ENTRY: MODERN JAVASCRIPT (ES6+) ==================== -->
+        <section class="daily-entry">
+
+            <h1 class="category-title" style="margin-top: 10px;">📌 Modern JavaScript (ES6+) Core Concepts</h1>
+
+            <div class="accordion-container">
+
+                <!-- Topic 01 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">01 — Default Parameter</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> ফাংশন কল করার সময় প্যারামিটারের মান না পাঠালে ডিফল্ট হিসেবে নির্দিষ্ট
+                            কোনো মান ধরে নেওয়ার জন্য Default Parameter ব্যবহার করা হয়।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">welcome</span>(<span class="var">name</span> = <span class="str">'Shawon'</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">`hello mr. ${<span class="var">name</span>} `</span>);
+}
+
+<span class="func">welcome</span>(<span class="str">'sazzad'</span>);
+<span class="func">welcome</span>();</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">hello mr. sazzad<br>hello mr. Shawon</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 02 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">02 — Arrow Function & Implicit Return</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> ES6-এর সংক্ষিপ্ত ফাংশন সিনট্যাক্স। এক লাইনের স্টেটমেন্ট হলে কোনো
+                            <code>return</code> কিওয়ার্ড ও কার্লি ব্রেস ছাড়াই মান রিটার্ন করা যায় (Implicit Return)।
+                        </p>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// Traditional Function</span>
+<span class="kw">function</span> <span class="func">hi</span>(<span class="var">name</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">name</span>);
+}
+<span class="func">hi</span>(<span class="str">"Shawon"</span>);
+
+<span class="comment">// Arrow Function (Implicit Return)</span>
+<span class="kw">const</span> <span class="var">welcome</span> = (<span class="var">name</span>) => <span class="str">`Hi Mr. ${<span class="var">name</span>}`</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">welcome</span>(<span class="str">"Shawon"</span>));
+
+<span class="comment">// Arrow Function with Curly Braces</span>
+<span class="kw">const</span> <span class="var">greeting</span> = () => {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Hi Mr. Shawon. Thank you for attending our party."</span>);
+};
+<span class="func">greeting</span>();</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">Shawon<br>Hi Mr. Shawon<br>Hi Mr. Shawon. Thank you for
+                                attending our party.</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 03 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">03 — Object Methods (seal, freeze) & Optional Chaining</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> <code>seal</code> দিয়ে প্রপার্টি অ্যাড/ডিলেট বন্ধ করে এডিট করার
+                            অনুমতি দেওয়া হয়, <code>freeze</code> দিয়ে অবজেক্টকে পুরোপুরি অপরিবর্তনশীল করা হয়, এবং
+                            <code>?.</code> দিয়ে নিরাপদ উপায়ে প্রপার্টি এক্সেস করা হয়।
+                        </p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">const</span> <span class="var">student</span> = { <span class="var">name</span>: <span class="str">"Shawon"</span>, <span class="var">mark</span>: <span class="num">80</span>, <span class="var">roll</span>: <span class="num">10</span> };
+
+<span class="comment">// Object.seal</span>
+<span class="obj">Object</span>.<span class="func">seal</span>(<span class="var">student</span>);
+<span class="kw">delete</span> <span class="var">student</span>.<span class="var">name</span>;
+<span class="var">student</span>.<span class="var">mark</span> = <span class="num">100</span>;
+<span class="var">student</span>.<span class="var">roll</span> = <span class="num">828611</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">student</span>);
+
+<span class="comment">// Object.freeze</span>
+<span class="obj">Object</span>.<span class="func">freeze</span>(<span class="var">student</span>);
+<span class="kw">delete</span> <span class="var">student</span>.<span class="var">name</span>;
+<span class="var">student</span>.<span class="var">mark</span> = <span class="num">100</span>;
+<span class="var">student</span>.<span class="var">roll</span> = <span class="num">2</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">student</span>);
+
+<span class="comment">// Optional Chaining (?.)</span>
+<span class="kw">const</span> <span class="var">user</span> = { <span class="var">name</span>: <span class="str">"Rahim"</span>, <span class="var">address</span>: { <span class="var">city</span>: <span class="str">"Dhaka"</span> } };
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">user</span>?.<span class="var">company</span>?.<span class="var">city</span>);</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">{ name: 'Shawon', mark: 100, roll: 828611 }<br>{ name: 'Shawon',
+                                mark: 100, roll: 828611 }<br>undefined</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 04 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">04 — Spread Operator (...) & Rest Operator (...)</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> Spread Operator দিয়ে অ্যারে বা অবজেক্টের ডাটা ছড়িয়ে দেওয়া ও কপি করা
+                            হয়, আর Rest Operator দিয়ে অতিরিক্ত সব আর্গুমেন্টকে একটি অ্যারে হিসেবে সংগ্রহ করা হয়।</p>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// Spread Operator (Array)</span>
+<span class="kw">const</span> <span class="var">numbers</span> = [<span class="num">10</span>, <span class="num">50</span>, <span class="num">40</span>, <span class="num">302</span>, <span class="num">180</span>, <span class="num">45</span>];
+<span class="obj">console</span>.<span class="func">log</span>(...<span class="var">numbers</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="obj">Math</span>.<span class="func">max</span>(...<span class="var">numbers</span>));
+
+<span class="kw">const</span> <span class="var">numbers2</span> = [...<span class="var">numbers</span>];
+<span class="var">numbers</span>.<span class="func">push</span>(<span class="num">120</span>);
+<span class="obj">console</span>.<span class="func">log</span>(...<span class="var">numbers</span>);
+<span class="obj">console</span>.<span class="func">log</span>([...<span class="var">numbers</span>, <span class="num">10</span>, <span class="num">23</span>]);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">numbers2</span>);
+
+<span class="comment">// Spread Operator (Object)</span>
+<span class="kw">const</span> <span class="var">students</span> = { <span class="var">name</span>: <span class="str">"Shawon"</span>, <span class="var">roll</span>: <span class="num">1234</span> };
+<span class="obj">console</span>.<span class="func">log</span>({ ...<span class="var">students</span> });
+<span class="obj">console</span>.<span class="func">log</span>({ ...<span class="var">students</span>, <span class="var">sub</span>: <span class="str">"JavaScript"</span> });
+
+<span class="comment">// Rest Operator</span>
+<span class="kw">function</span> <span class="func">sumNumbers</span>(<span class="var">a</span>, <span class="var">b</span>, <span class="var">c</span>, ...<span class="var">restNumber</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">restNumber</span>);
+    <span class="kw">let</span> <span class="var">sum</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">restNumber</span>) <span class="var">sum</span> += <span class="var">x</span>;
+    <span class="kw">return</span> <span class="var">a</span> + <span class="var">b</span> + <span class="var">c</span> + <span class="var">sum</span>;
+}
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">sumNumbers</span>(<span class="num">19</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">20</span>, <span class="num">39</span>, <span class="num">48</span>, <span class="num">100</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">10 50 40 302 180 45<br>302<br>10 50 40 302 180 45 120<br>[10,
+                                50, 40, 302, 180, 45, 120, 10, 23]<br>[10, 50, 40, 302, 180, 45]<br>{ name: 'Shawon',
+                                roll: 1234 }<br>{ name: 'Shawon', roll: 1234, sub: 'JavaScript' }<br>[20, 39, 48,
+                                100]<br>276</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 05 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">05 — Array & Object Destructuring</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> অ্যারে বা অবজেক্টের উপাদানগুলোকে সহজে আলাদা ভ্যারিয়েবলে ভেঙে নিয়ে
+                            ব্যবহার করার শর্টকাট পদ্ধতি।</p>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// Array Destructuring</span>
+<span class="kw">const</span> <span class="var">number</span> = [<span class="num">10</span>, <span class="num">20</span>, <span class="num">394</span>, <span class="num">23</span>, <span class="num">54</span>, <span class="num">44</span>, <span class="num">6</span>, <span class="num">23</span>, <span class="num">24</span>, <span class="num">43</span>];
+<span class="kw">const</span> [<span class="var">firstIndx</span>, <span class="var">secondIndx</span>, , , , <span class="var">sixIndx</span>, <span class="var">sevenIndx</span>] = <span class="var">number</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">firstIndx</span>, <span class="var">secondIndx</span>, <span class="var">sixIndx</span>, <span class="var">sevenIndx</span>);
+
+<span class="comment">// Object Destructuring</span>
+<span class="kw">const</span> <span class="var">student</span> = {
+    <span class="var">name</span>: <span class="str">"shawon"</span>,
+    <span class="var">roll</span>: <span class="num">82</span>,
+    <span class="var">mark</span>: { <span class="var">java</span>: <span class="num">100</span>, <span class="var">webDevelopment</span>: <span class="num">99</span>, <span class="var">microProcessor</span>: <span class="num">100</span> }
+};
+<span class="kw">const</span> { <span class="var">name</span>, <span class="var">roll</span>: <span class="var">myROll</span>, <span class="var">mark</span>, <span class="var">mark</span>: { <span class="var">java</span> } } = <span class="var">student</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">name</span>, <span class="var">myROll</span>, <span class="var">java</span>, <span class="var">mark</span>);</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">shawon 82 100 { java: 100, webDevelopment: 99, microProcessor:
+                                100 }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 06 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">06 — JavaScript Closure</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> যখন কোনো ভিতরের (Inner) ফাংশন তার বাইরের (Outer) ফাংশনের স্কোপ বা
+                            ভ্যারিয়েবলকে মনে রাখে, এমনকি বাইরের ফাংশনের কাজ শেষ হওয়ার পরেও।</p>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// Example 1: Basic Closure Counter</span>
+<span class="kw">function</span> <span class="func">count</span>() {
+    <span class="kw">let</span> <span class="var">count</span> = <span class="num">0</span>;
+    <span class="kw">return</span> <span class="kw">function</span> () {
+        <span class="var">count</span>++;
+        <span class="kw">return</span> <span class="var">count</span>;
+    };
+}
+<span class="kw">let</span> <span class="var">anonymous</span> = <span class="func">count</span>();
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">anonymous</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">anonymous</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">anonymous</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">anonymous</span>());
+
+<span class="comment">// Example 2: Private State Management</span>
+<span class="kw">function</span> <span class="func">amount</span>() {
+    <span class="kw">let</span> <span class="var">tk</span> = <span class="num">0</span>;
+    <span class="kw">return</span> <span class="kw">function</span> (<span class="var">sell</span>) {
+        <span class="kw">return</span> (<span class="var">tk</span> = <span class="var">sell</span> + <span class="var">tk</span>);
+    };
+}
+<span class="kw">let</span> <span class="var">restaurant</span> = <span class="func">amount</span>();
+<span class="kw">let</span> <span class="var">coffeeShop</span> = <span class="func">amount</span>();
+<span class="kw">let</span> <span class="var">onlineShop</span> = <span class="func">amount</span>();
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">restaurant</span>(<span class="num">100</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">restaurant</span>(<span class="num">100</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">restaurant</span>(<span class="num">100</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">coffeeShop</span>(<span class="num">100</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">coffeeShop</span>(<span class="num">50</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">onlineShop</span>(<span class="num">10</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">onlineShop</span>(<span class="num">5000</span>));</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">
+                                1<br>2<br>3<br>4<br>100<br>200<br>300<br>100<br>150<br>10<br>5010</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 07 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">07 — Callback Function</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> কোনো ফাংশনকে যখন অন্য কোনো ফাংশনের প্যারামিটার বা আর্গুমেন্ট হিসেবে
+                            পাস করে দেওয়া হয় এবং পরে কল করা হয়, তাকে Callback Function বলে।</p>
+                        <div class="code-block">
+                            <pre><code><span class="kw">function</span> <span class="func">sum</span>(<span class="var">a</span>, <span class="var">b</span>, <span class="var">cb</span>) {
+    <span class="kw">let</span> <span class="var">sum</span> = <span class="var">a</span> + <span class="var">b</span>;
+    <span class="var">cb</span>(<span class="var">sum</span>);
+}
+<span class="kw">function</span> <span class="func">displayResult</span>(<span class="var">result</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">result</span>);
+}
+
+<span class="func">sum</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="var">displayResult</span>);
+<span class="func">sum</span>(<span class="num">100</span>, <span class="num">20</span>, <span class="var">displayResult</span>);
+<span class="func">sum</span>(<span class="num">10</span>, <span class="num">200</span>, <span class="var">displayResult</span>);
+
+<span class="comment">// Multiple Callbacks Example</span>
+<span class="kw">function</span> <span class="func">allInfo</span>(<span class="var">showResult</span>, <span class="var">infoStudent</span>, <span class="var">infoAcademic</span>) {
+    <span class="var">showResult</span>(<span class="func">infoStudent</span>());
+    <span class="var">showResult</span>(<span class="func">infoAcademic</span>());
+}
+<span class="kw">function</span> <span class="func">studentInfo</span>() {
+    <span class="kw">return</span> { <span class="var">name</span>: <span class="str">"Shawon"</span>, <span class="var">age</span>: <span class="num">21</span>, <span class="var">roll</span>: <span class="num">10</span> };
+}
+<span class="kw">function</span> <span class="func">academicInfo</span>() {
+    <span class="kw">return</span> { <span class="var">collegeName</span>: <span class="str">"KPI"</span>, <span class="var">established</span>: <span class="num">2000</span> };
+}
+<span class="kw">function</span> <span class="func">display</span>(<span class="var">show</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">show</span>);
+}
+
+<span class="func">allInfo</span>(<span class="var">display</span>, <span class="var">studentInfo</span>, <span class="var">academicInfo</span>);</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">30<br>120<br>210<br>{ name: 'Shawon', age: 21, roll: 10 }<br>{
+                                collegeName: 'KPI', established: 2000 }</div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Topic 08 -->
+                <details class="accordion-item">
+                    <summary class="accordion-header">
+                        <span class="prob-title">08 — Array Methods (map, forEach, filter, find, reduce)</span>
+                        <span class="icon">🔽</span>
+                    </summary>
+                    <div class="accordion-body">
+                        <p><strong>বিবরণ:</strong> অ্যারের ওপর বিভিন্ন অপারেশন পরিচালনার জন্য অতি প্রয়োজনীয় ৫টি বিল্ট-ইন
+                            মেথড (Iterators & Reducers)।</p>
+                        <div class="code-block">
+                            <pre><code><span class="comment">// 1. map() - নতুন অ্যারে তৈরি করে</span>
+<span class="kw">const</span> <span class="var">numbers</span> = [<span class="num">10</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">52</span>, <span class="num">89</span>];
+<span class="kw">const</span> <span class="var">productNumbers</span> = <span class="var">numbers</span>.<span class="func">map</span>((<span class="var">n</span>) => <span class="var">n</span> * <span class="num">2</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">productNumbers</span>);
+
+<span class="comment">// 2. forEach() - প্রতিটি উপাদানের ওপর লুপ চালায়</span>
+<span class="kw">const</span> <span class="var">nums</span> = [<span class="num">10</span>, <span class="num">50</span>, <span class="num">82</span>, <span class="num">6</span>, <span class="num">140</span>, <span class="num">90</span>, <span class="num">17</span>, <span class="num">63</span>];
+<span class="var">nums</span>.<span class="func">forEach</span>(<span class="kw">function</span> (<span class="var">element</span>, <span class="var">index</span>, <span class="var">arr</span>) {
+    <span class="obj">console</span>.<span class="func">log</span>(<span class="var">element</span>, <span class="var">index</span>);
+});
+
+<span class="comment">// 3. filter() - শর্ত পূরণ করা সব উপাদান নিয়ে নতুন অ্যারে রিটার্ন করে</span>
+<span class="kw">const</span> <span class="var">num</span> = [<span class="num">10</span>, <span class="num">50</span>, <span class="num">82</span>, <span class="num">6</span>, <span class="num">140</span>, <span class="num">90</span>, <span class="num">17</span>, <span class="num">63</span>];
+<span class="kw">const</span> <span class="var">largeNum</span> = <span class="var">num</span>.<span class="func">filter</span>((<span class="var">n</span>) => <span class="var">n</span> >= <span class="num">50</span>);
+<span class="kw">const</span> <span class="var">smallNum</span> = <span class="var">num</span>.<span class="func">filter</span>((<span class="var">n</span>) => <span class="var">n</span> < <span class="num">50</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">largeNum</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">smallNum</span>);
+
+<span class="comment">// 4. find() - শর্ত পূরণ করা ১ম উপাদান রিটার্ন করে</span>
+<span class="kw">const</span> <span class="var">number</span> = [<span class="num">10</span>, <span class="num">50</span>, <span class="num">82</span>, <span class="num">6</span>, <span class="num">140</span>, <span class="num">90</span>, <span class="num">17</span>, <span class="num">63</span>];
+<span class="kw">const</span> <span class="var">singleNumber</span> = <span class="var">number</span>.<span class="func">find</span>((<span class="var">n</span>) => <span class="num">50</span> < <span class="var">n</span>);
+<span class="kw">const</span> <span class="var">singleSmallNumber</span> = <span class="var">number</span>.<span class="func">find</span>((<span class="var">n</span>) => <span class="num">50</span> > <span class="var">n</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">singleNumber</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">singleSmallNumber</span>);
+
+<span class="comment">// Object Array Filtering & Finding</span>
+<span class="kw">const</span> <span class="var">mobile</span> = [
+    { <span class="var">model</span>: <span class="str">"realme c55"</span>, <span class="var">price</span>: <span class="num">20000</span> },
+    { <span class="var">model</span>: <span class="str">"redmi c55"</span>, <span class="var">price</span>: <span class="num">50000</span> },
+    { <span class="var">model</span>: <span class="str">"oppo c55"</span>, <span class="var">price</span>: <span class="num">70000</span> },
+    { <span class="var">model</span>: <span class="str">"vivo c55"</span>, <span class="var">price</span>: <span class="num">15000</span> },
+    { <span class="var">model</span>: <span class="str">"apple c55"</span>, <span class="var">price</span>: <span class="num">150000</span> }
+];
+<span class="kw">const</span> <span class="var">expensiveMobile</span> = <span class="var">mobile</span>.<span class="func">filter</span>((<span class="var">m</span>) => <span class="var">m</span>.<span class="var">price</span> >= <span class="num">30000</span>);
+<span class="kw">const</span> <span class="var">lessExpensiveMobile</span> = <span class="var">mobile</span>.<span class="func">filter</span>((<span class="var">m</span>) => <span class="var">m</span>.<span class="var">price</span> < <span class="num">30000</span>);
+<span class="kw">const</span> <span class="var">emptyArr</span> = <span class="var">mobile</span>.<span class="func">filter</span>((<span class="var">m</span>) => <span class="var">m</span>.<span class="var">price</span> < <span class="num">1000</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">expensiveMobile</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">lessExpensiveMobile</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">emptyArr</span>);
+
+<span class="kw">const</span> <span class="var">specificMobile</span> = <span class="var">mobile</span>.<span class="func">find</span>((<span class="var">m</span>) => <span class="var">m</span>.<span class="var">model</span> === <span class="str">"realme c55"</span>);
+<span class="kw">const</span> <span class="var">specificMobilePrice</span> = <span class="var">mobile</span>.<span class="func">find</span>((<span class="var">m</span>) => <span class="var">m</span>.<span class="var">price</span> === <span class="num">150000</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">specificMobile</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">specificMobilePrice</span>);
+
+<span class="comment">// 5. reduce() - সব উপাদান যোগ করে ১টি নির্দিষ্ট মান বের করে</span>
+<span class="kw">const</span> <span class="var">sum</span> = <span class="var">number</span>.<span class="func">reduce</span>((<span class="var">accumulator</span>, <span class="var">element</span>) => <span class="var">accumulator</span> + <span class="var">element</span>, <span class="num">0</span>);
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Sum: "</span>, <span class="var">sum</span>);</code></pre>
+                        </div>
+                        <div class="output-box">
+                            <div class="output-title">Output</div>
+                            <div class="output-content">[ 20, 60, 80, 104, 178 ]<br>10 0 ...<br>[ 50, 82, 140, 90, 63
+                                ]<br>[ 10, 6 ]<br>82<br>10<br>[ { model: 'redmi c55', price: 50000 }, { model: 'oppo
+                                c55', price: 70000 }, { model: 'apple c55', price: 150000 } ]<br>[ { model: 'realme
+                                c55', price: 20000 }, { model: 'vivo c55', price: 15000 } ]<br>[]<br>{ model: 'realme
+                                c55', price: 20000 }<br>{ model: 'apple c55', price: 150000 }<br>Sum: 458</div>
+                        </div>
+                    </div>
+                </details>
+
+            </div>
+        </section>
+
+        <!-- ==================== MAIN PROBLEM SOLVING SECTION ==================== -->
+        <section class="daily-entry">
+
+            <!-- Outer Accordion: Main Problem Solving Header -->
+            <details class="main-problem-accordion">
+                <summary class="main-accordion-header">
+                    <span>🚀 ES6 Problem Solving Practice (8 Problems)</span>
+                    <span class="icon">🔽</span>
+                </summary>
+
+                <div class="main-accordion-body">
+
+                    <!-- Problem 01 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">01 — Movie Ticket Booking</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> Default Parameter এবং Type Validation ব্যবহার করে মুভি টিকিটের
+                                মোট মূল্য হিসাব করার ফাংশন।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">bookTicket</span>(<span class="var">name</span>, <span class="var">ticket</span> = <span class="num">1</span>, <span class="var">price</span> = <span class="num">300</span>) {
+    <span class="kw">if</span> (<span class="kw">typeof</span> <span class="var">name</span> !== <span class="str">'string'</span>) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+    <span class="kw">return</span> <span class="str">`${<span class="var">name</span>}: ${<span class="var">ticket</span>} Seat(s) , Total: ${<span class="var">ticket</span> * <span class="var">price</span>}`</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">bookTicket</span>(<span class="str">"Dune"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">bookTicket</span>(<span class="str">"Dune"</span>, <span class="num">3</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">bookTicket</span>(<span class="str">"Dune"</span>, <span class="num">2</span>, <span class="num">450</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">bookTicket</span>(<span class="num">123</span>, <span class="num">2</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Dune: 1 Seat(s) , Total: 300<br>Dune: 3 Seat(s) , Total:
+                                    900<br>Dune: 2 Seat(s) , Total: 900<br>Invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 02 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">02 — Receipt Generator</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> Array Validation, <code>join()</code> মেথড এবং Template Literal
+                                ব্যবহার করে রসিদ তৈরি করার ফাংশন।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">generateReceipt</span>(<span class="var">name</span>, <span class="var">item</span>, <span class="var">total</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">item</span>) || <span class="var">item</span>.<span class="var">length</span> === <span class="num">0</span>) <span class="kw">return</span> <span class="str">"Invalid"</span>;
+    <span class="kw">const</span> <span class="var">item1</span> = <span class="var">item</span>.<span class="func">join</span>(<span class="str">', '</span>);
+    <span class="kw">return</span> <span class="str">`Receipt for ${<span class="var">name</span>} \nItems: ${<span class="var">item1</span>} \nTotal: ৳${<span class="var">total</span>}`</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">generateReceipt</span>(<span class="str">"Rakib"</span>, [<span class="str">"Pen"</span>, <span class="str">"Book"</span>], <span class="num">150</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">generateReceipt</span>(<span class="str">"Sadia"</span>, [<span class="str">"Milk"</span>], <span class="num">60</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">generateReceipt</span>(<span class="str">"Tanvir"</span>, [], <span class="num">0</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Receipt for Rakib<br>Items: Pen, Book<br>Total:
+                                    ৳150<br><br>Receipt for Sadia<br>Items: Milk<br>Total: ৳60<br><br>Invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 03 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">03 — BMI Calculator (Arrow Refactor)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> Arrow Function এবং <code>toFixed()</code> ব্যবহার করে বডি মাস
+                                ইনডেক্স (BMI) বের করার প্রোগ্রাম।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">const</span> <span class="func">calculateBMI</span> = (<span class="var">weight</span>, <span class="var">height</span>) => {
+    <span class="kw">if</span> ((<span class="var">weight</span> <= <span class="num">0</span>) || <span class="var">height</span> <= <span class="num">0</span> || <span class="kw">typeof</span> <span class="var">weight</span> !== <span class="str">'number'</span> || <span class="kw">typeof</span> <span class="var">height</span> !== <span class="str">'number'</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">return</span> <span class="obj">Number</span>((<span class="var">weight</span> / (<span class="var">height</span> * <span class="var">height</span>)).<span class="func">toFixed</span>(<span class="num">2</span>));
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">calculateBMI</span>(<span class="num">70</span>, <span class="num">1.75</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">calculateBMI</span>(<span class="num">50</span>, <span class="num">1.6</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">calculateBMI</span>(<span class="num">60</span>, -<span class="num">1.7</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">22.86<br>19.53<br>invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 04 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">04 — Inventory Merge & Max Score</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> Spread Operator (<code>...</code>) ব্যবহার করে দুটি অ্যারে মার্জ
+                                করা এবং সর্বোচ্চ নম্বর খুঁজে বের করা।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">highestScore</span>(<span class="var">arr</span>) {
+    <span class="kw">if</span> (!<span class="obj">Array</span>.<span class="func">isArray</span>(<span class="var">arr</span>)) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">return</span> <span class="obj">Math</span>.<span class="func">max</span>(...<span class="var">arr</span>);
+}
+
+<span class="kw">function</span> <span class="func">mergeInventory</span>(<span class="var">arr</span>, <span class="var">arr1</span>) {
+    <span class="kw">return</span> ([...<span class="var">arr</span>, ...<span class="var">arr1</span>]);
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">mergeInventory</span>([<span class="num">1</span>, <span class="num">2</span>], [<span class="num">3</span>, <span class="num">4</span>]));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">highestScore</span>([<span class="num">3</span>, <span class="num">7</span>, <span class="num">2</span>, <span class="num">9</span>, <span class="num">4</span>]));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">highestScore</span>(<span class="str">"3,7,2"</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 1, 2, 3, 4 ]<br>9<br>invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 05 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">05 — User Profile Extractor</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> Nested Object & Array Destructuring ব্যবহার করে ইউজারের
+                                প্রোপার্টি সহজে এক্সট্র্যাক্ট করা।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">extractUserInfo</span>(<span class="var">userObj</span>) {
+    <span class="kw">if</span> (<span class="var">userObj</span>.<span class="var">user</span>.<span class="var">name</span> === <span class="kw">undefined</span>) <span class="kw">return</span> <span class="str">"invalid"</span>;
+    <span class="kw">const</span> { <span class="var">user</span>: { <span class="var">name</span> }, <span class="var">user</span>: { <span class="var">age</span> }, <span class="var">hobbies</span>: [<span class="var">first</span>] } = <span class="var">userObj</span>;
+    <span class="kw">let</span> <span class="var">hobbie</span> = <span class="str">''</span>;
+    <span class="kw">if</span> (<span class="var">first</span> === <span class="kw">undefined</span>) <span class="var">hobbie</span> = <span class="str">"nothing yet"</span>;
+    <span class="kw">else</span> <span class="var">hobbie</span> = <span class="var">first</span>;
+    <span class="kw">return</span> <span class="str">`name: ${<span class="var">name</span>} age: ${<span class="var">age</span>} Likes: ${<span class="var">hobbie</span>}`</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">extractUserInfo</span>({ <span class="var">user</span>: { <span class="var">name</span>: <span class="str">"Sadia"</span>, <span class="var">age</span>: <span class="num">22</span> }, <span class="var">hobbies</span>: [<span class="str">"reading"</span>, <span class="str">"coding"</span>] }));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">extractUserInfo</span>({ <span class="var">user</span>: { <span class="var">name</span>: <span class="str">"Rafi"</span>, <span class="var">age</span>: <span class="num">19</span> }, <span class="var">hobbies</span>: [] }));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">extractUserInfo</span>({ <span class="var">user</span>: { <span class="var">age</span>: <span class="num">30</span> }, <span class="var">hobbies</span>: [] }));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">name: Sadia age: 22 Likes: reading<br>name: Rafi age: 19
+                                    Likes: nothing yet<br>invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 06 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">06 — Inventory Object Manager</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> <code>Object.keys()</code>, <code>Object.values()</code>,
+                                <code>Object.entries()</code> এবং <code>delete</code> দিয়ে অবজেক্ট ম্যানিপুলেশন।
+                            </p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">manageInventoryObject</span>(<span class="var">obj</span>, <span class="var">action</span>) {
+    <span class="kw">if</span> (<span class="var">action</span> === <span class="str">"keys"</span>) <span class="kw">return</span> <span class="obj">Object</span>.<span class="func">keys</span>(<span class="var">obj</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (<span class="var">action</span> === <span class="str">"values"</span>) <span class="kw">return</span> <span class="obj">Object</span>.<span class="func">values</span>(<span class="var">obj</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (<span class="var">action</span> === <span class="str">"entries"</span>) <span class="kw">return</span> <span class="obj">Object</span>.<span class="func">entries</span>(<span class="var">obj</span>);
+    <span class="kw">else</span> <span class="kw">if</span> (<span class="var">action</span>.<span class="func">startsWith</span>(<span class="str">"del"</span>)) {
+        <span class="kw">let</span> <span class="var">delKey</span> = <span class="var">action</span>.<span class="func">split</span>(<span class="str">":"</span>)[<span class="num">1</span>];
+        <span class="kw">delete</span> <span class="var">obj</span>[<span class="var">delKey</span>];
+        <span class="kw">return</span> <span class="var">obj</span>;
+    }
+    <span class="kw">else</span> <span class="kw">return</span> <span class="str">"invalid"</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">manageInventoryObject</span>({ <span class="var">a</span>: <span class="num">1</span>, <span class="var">b</span>: <span class="num">2</span>, <span class="var">c</span>: <span class="num">3</span> }, <span class="str">"keys"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">manageInventoryObject</span>({ <span class="var">a</span>: <span class="num">1</span>, <span class="var">b</span>: <span class="num">2</span>, <span class="var">c</span>: <span class="num">3</span> }, <span class="str">"entries"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">manageInventoryObject</span>({ <span class="var">a</span>: <span class="num">1</span>, <span class="var">b</span>: <span class="num">2</span>, <span class="var">c</span>: <span class="num">3</span> }, <span class="str">"delete:c"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">manageInventoryObject</span>({ <span class="var">a</span>: <span class="num">1</span> }, <span class="str">"shrink"</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 'a', 'b', 'c' ]<br>[ [ 'a', 1 ], [ 'b', 2 ], [ 'c', 3 ]
+                                    ]<br>{ a: 1, b: 2 }<br>invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 07 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">07 — Object Looper</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> <code>for...in</code> এবং <code>for...of</code> ব্যবহার করে
+                                অবজেক্টের উপাদানসমূহের ওপর লুপ চালানো।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">function</span> <span class="func">entriesDestructure</span>(<span class="var">obj</span>, <span class="var">loopType</span>) {
+    <span class="kw">let</span> <span class="var">ans</span> = [];
+    <span class="kw">if</span> (<span class="var">loopType</span> === <span class="str">"forin"</span>) {
+        <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">in</span> <span class="var">obj</span>) {
+            <span class="var">ans</span>.<span class="func">push</span>(<span class="str">`${<span class="var">x</span>}: ${<span class="var">obj</span>[<span class="var">x</span>]}`</span>);
+        }
+        <span class="kw">return</span> <span class="var">ans</span>;
+    }
+    <span class="kw">else</span> <span class="kw">if</span> (<span class="var">loopType</span> === <span class="str">"forofentries"</span> || <span class="var">loopType</span> === <span class="str">"entriesDestructure"</span>) {
+        <span class="kw">let</span> <span class="var">object</span> = <span class="obj">Object</span>.<span class="func">entries</span>(<span class="var">obj</span>);
+        <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">object</span>) {
+            <span class="var">ans</span>.<span class="func">push</span>(<span class="str">`${<span class="var">x</span>[<span class="num">0</span>]}: ${<span class="var">x</span>[<span class="num">1</span>]}`</span>);
+        }
+        <span class="kw">return</span> <span class="var">ans</span>;
+    }
+    <span class="kw">else</span> <span class="kw">return</span> <span class="str">"invalid"</span>;
+}
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">entriesDestructure</span>({ <span class="var">fruit</span>: <span class="str">"Mango"</span>, <span class="var">price</span>: <span class="num">50</span> }, <span class="str">"forin"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">entriesDestructure</span>({ <span class="var">fruit</span>: <span class="str">"Mango"</span>, <span class="var">price</span>: <span class="num">50</span> }, <span class="str">"forofentries"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">entriesDestructure</span>({ <span class="var">fruit</span>: <span class="str">"Mango"</span>, <span class="var">price</span>: <span class="num">50</span> }, <span class="str">"entriesDestructure"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">entriesDestructure</span>({}, <span class="str">"loopThrough"</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 'fruit: Mango', 'price: 50' ]<br>[ 'fruit: Mango', 'price:
+                                    50' ]<br>[ 'fruit: Mango', 'price: 50' ]<br>invalid</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 08 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">08 — ES6 Refactor Challenge</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <p><strong>বিবরণ:</strong> ES5 লজিককে ES6 Arrow Function এবং <code>reduce()</code> মেথড
+                                ব্যবহার করে রিফ্যাক্টর করা।</p>
+                            <div class="code-block">
+                                <pre><code><span class="kw">const</span> <span class="func">refactorToES6</span> = (<span class="var">items</span>) => {
+    <span class="kw">const</span> <span class="var">total</span> = <span class="var">items</span>.<span class="func">reduce</span>((<span class="var">acc</span>, <span class="var">current</span>) => {
+        <span class="kw">return</span> <span class="var">acc</span> + <span class="var">current</span>.<span class="var">price</span>;
+    }, <span class="num">0</span>);
+    <span class="kw">return</span> <span class="str">`Total: ${<span class="var">total</span>} Tk`</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">refactorToES6</span>([{ <span class="var">price</span>: <span class="num">100</span> }, { <span class="var">price</span>: <span class="num">250</span> }]));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">refactorToES6</span>([{ <span class="var">price</span>: <span class="num">80</span> }]));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Total: 350 Tk<br>Total: 80 Tk</div>
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+
+        </section>
+
+        <!-- ==================== MORE ES6 PROBLEM SOLVING PRACTICE ==================== -->
+        <section class="daily-entry">
+
+            <!-- Outer Accordion: Main Problem Solving Header -->
+            <details class="main-problem-accordion">
+                <summary class="main-accordion-header">
+                    <span>⚡ ES6 Advanced Problem Solving Practice (Part 2)</span>
+                    <span class="icon">🔽</span>
+                </summary>
+
+                <div class="main-accordion-body">
+
+                    <!-- Problem 01 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">01 — Bulk Discount Applier</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 1: Bulk Discount Applier
+applyDiscount(prices, rate) apply a discount % to every price in the array and return a NEW array. The ORIGINAL prices array must stay exactly the same.
+Input:
+prices = [500, 1000, 250]
+rate = 10 (10% discount)
+Output:
+[450, 900, 225]
+Original prices array must remain [500, 1000, 250] afterwards.
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">applyDiscount</span> = (<span class="var">prices</span>, <span class="var">rate</span> = <span class="num">0</span>) => {
+    <span class="kw">const</span> <span class="var">discountPrice</span> = <span class="var">prices</span>.<span class="func">map</span>((<span class="var">element</span>) => {
+        <span class="kw">return</span> <span class="var">element</span> - <span class="var">element</span> * <span class="var">rate</span> / <span class="num">100</span>;
+    });
+    <span class="kw">return</span> <span class="var">discountPrice</span>;
+};
+
+<span class="kw">let</span> <span class="var">productPrices</span> = [<span class="num">500</span>, <span class="num">1000</span>, <span class="num">250</span>];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">applyDiscount</span>(<span class="var">productPrices</span>, <span class="num">10</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">applyDiscount</span>(<span class="var">productPrices</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">productPrices</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 450, 900, 225 ]<br>[ 500, 1000, 250 ]<br>[ 500, 1000, 250
+                                    ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 02 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">02 — Passing Students Filter</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 2: Passing Students Filter
+getPassingStudents (students, threshold) return only the students
+whose marks are greater than or equal to the given threshold.
+
+Input:
+students = [
+    { name:"Rafi",marks: 75},
+    { name:"Karim",marks: 40 },
+    { name: "Utsho", marks: 60},
+]
+threshold = 60
+Output:
+[
+    { name:"Rafi",marks: 75},
+    { name: "Utsho", marks: 60 },
+]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getPassingStudents</span> = (<span class="var">students</span>, <span class="var">threshold</span>) => {
+    <span class="kw">const</span> <span class="var">pass</span> = <span class="var">students</span>.<span class="func">filter</span>(({ <span class="var">marks</span> }) => <span class="var">marks</span> >= <span class="var">threshold</span>);
+    <span class="kw">return</span> <span class="var">pass</span>;
+};
+
+<span class="kw">let</span> <span class="var">students</span> = [
+    { <span class="var">name</span>: <span class="str">"Rafi"</span>, <span class="var">marks</span>: <span class="num">75</span> },
+    { <span class="var">name</span>: <span class="str">"Karim"</span>, <span class="var">marks</span>: <span class="num">40</span> },
+    { <span class="var">name</span>: <span class="str">"Utsho"</span>, <span class="var">marks</span>: <span class="num">60</span> },
+    { <span class="var">name</span>: <span class="str">"Sazzad"</span>, <span class="var">marks</span>: <span class="num">98</span> },
+];
+<span class="kw">let</span> <span class="var">threshold</span> = <span class="num">60</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getPassingStudents</span>(<span class="var">students</span>, <span class="var">threshold</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[<br>&nbsp;&nbsp;{ name: 'Rafi', marks: 75
+                                    },<br>&nbsp;&nbsp;{ name: 'Utsho', marks: 60 },<br>&nbsp;&nbsp;{ name: 'Sazzad',
+                                    marks: 98 }<br>]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 03 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">03 — User Lookup by ID</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 3: User Lookup by ID
+findUserById(users, id) find and return the single user object whose id matches. 
+If no user matches, returns "User not found".
+Input:
+users =[
+    { id: 1, name:"Rafi" },
+    { id: 2, name: "Karim" },
+]
+id = 2
+Output:
+{ id: 2, name: "Karim" }
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">findUserById</span> = (<span class="var">users</span>, <span class="var">id</span>) => {
+    <span class="kw">const</span> <span class="var">expectedUser</span> = <span class="var">users</span>.<span class="func">find</span>((<span class="var">user</span>) => <span class="var">user</span>.<span class="var">id</span> === <span class="var">id</span>);
+    <span class="kw">return</span> <span class="var">expectedUser</span> ? <span class="var">expectedUser</span> : <span class="str">"User not found"</span>;
+};
+
+<span class="kw">let</span> <span class="var">users</span> = [
+    { <span class="var">id</span>: <span class="num">1</span>, <span class="var">name</span>: <span class="str">"Rafi"</span> },
+    { <span class="var">id</span>: <span class="num">2</span>, <span class="var">name</span>: <span class="str">"Karim"</span> },
+    { <span class="var">id</span>: <span class="num">3</span>, <span class="var">name</span>: <span class="str">"Sazzad"</span> },
+];
+<span class="kw">let</span> <span class="var">id</span> = <span class="num">3</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">findUserById</span>(<span class="var">users</span>, <span class="var">id</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">{ id: 3, name: 'Sazzad' }</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 04 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">04 — Shopping Cart Total (reduce)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 4: Shopping Cart Total (reduce)
+getCartTotal (cart) sum price * qty across every item in the cart
+using reduce().
+Input:
+cart = 
+    [
+        { name: "Pen", price: 20, qty: 3},
+        { name: "Notebook", price: 50, qty: 2}
+    ]
+Output:
+    160 (20*3 + 50*2)   
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getCartTotal</span> = (<span class="var">cart</span>) => {
+    <span class="kw">const</span> <span class="var">TotalPrice</span> = <span class="var">cart</span>.<span class="func">reduce</span>((<span class="var">acc</span>, <span class="var">element</span>) => <span class="var">acc</span> + (<span class="var">element</span>.<span class="var">price</span> * <span class="var">element</span>.<span class="var">qty</span>), <span class="num">0</span>);
+    <span class="kw">return</span> <span class="var">TotalPrice</span>;
+};
+
+<span class="kw">let</span> <span class="var">cart</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">price</span>: <span class="num">20</span>, <span class="var">qty</span>: <span class="num">3</span> },
+    { <span class="var">name</span>: <span class="str">"Notebook"</span>, <span class="var">price</span>: <span class="num">50</span>, <span class="var">qty</span>: <span class="num">2</span> }
+];
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getCartTotal</span>(<span class="var">cart</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">160</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 05 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">05 — Filtered Cart Total (Chaining)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 5: Filtered Cart Total (Chaining filter -> map -> reduce)
+getExpensiveItemsTotal (cart, minPrice) from the cart, keep only items priced at or above minPrice,
+then calculate the total cost (price * qty) of just those items all in ONE chained expression.
+Input:
+cart = [
+    { name: "Pen", price: 20, qty: 3},
+    { name: "Headphone", price: 800, qty: 1 },
+    { name: "Notebook", price: 50, qty: 2},
+    { name: "Watch", price: 1500, qty: 1 },
+];
+minPrice = 500
+Output:
+    2300 (800*1 + 1500*1)
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getExpensiveItemsTotal</span> = (<span class="var">cart</span>, <span class="var">minPrice</span>) => {
+    <span class="kw">const</span> <span class="var">totalCost</span> = <span class="var">cart</span>.<span class="func">filter</span>(({ <span class="var">price</span> }) => <span class="var">price</span> >= <span class="var">minPrice</span>)
+        .<span class="func">map</span>(({ <span class="var">price</span>, <span class="var">qty</span> }) => <span class="var">price</span> * <span class="var">qty</span>)
+        .<span class="func">reduce</span>((<span class="var">acc</span>, <span class="var">Total</span>) => <span class="var">acc</span> + <span class="var">Total</span>, <span class="num">0</span>);
+
+    <span class="kw">return</span> <span class="var">totalCost</span>;
+};
+
+<span class="kw">let</span> <span class="var">cart</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">price</span>: <span class="num">20</span>, <span class="var">qty</span>: <span class="num">3</span> },
+    { <span class="var">name</span>: <span class="str">"Headphone"</span>, <span class="var">price</span>: <span class="num">800</span>, <span class="var">qty</span>: <span class="num">1</span> },
+    { <span class="var">name</span>: <span class="str">"Notebook"</span>, <span class="var">price</span>: <span class="num">50</span>, <span class="var">qty</span>: <span class="num">2</span> },
+    { <span class="var">name</span>: <span class="str">"Watch"</span>, <span class="var">price</span>: <span class="num">1500</span>, <span class="var">qty</span>: <span class="num">2</span> },
+];
+<span class="kw">let</span> <span class="var">minPrice</span> = <span class="num">500</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Total cost:"</span>, <span class="func">getExpensiveItemsTotal</span>(<span class="var">cart</span>, <span class="var">minPrice</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Total cost: 3800</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 06 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">06 — Assignment Life (Closures)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 6: Assignment Life (Closures)
+Real-life scenario: On Programming Hero, every student gets 3 LIVES. Each time you submit an assignment LATE for 60 marks, you lose 1 Life.
+When Lives hit 0, you can't submit late assignment for 60 marks. You want ONE function that can create a fresh, independent Life-counter.
+
+createLifeCounter() returns a function. Every time you call that returned function (on a late submission), it decreases a PRIVATE Lives count by 1 and returns the remaining lives. There is NO global variable storing Lives it lives only inside the closure.
+
+Input:
+const rahimLives = createLifeCounter();
+rahimLives(); // late submission
+rahimLives(); // Late submission
+
+Output:
+    2
+    1
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">createLifeCounter</span> = (<span class="var">name</span>) => {
+    <span class="kw">let</span> <span class="var">life</span> = <span class="num">3</span>;
+    <span class="kw">return</span> () => {
+        <span class="kw">if</span> (<span class="var">life</span> > <span class="num">0</span>) {
+            <span class="var">life</span>--;
+            <span class="obj">console</span>.<span class="func">log</span>(<span class="str">`${<span class="var">name</span>.<span class="func">toUpperCase</span>()} you have ${<span class="var">life</span>} life remain.`</span>);
+        }
+        <span class="kw">else</span> <span class="obj">console</span>.<span class="func">log</span>(<span class="str">`${<span class="var">name</span>.<span class="func">toUpperCase</span>()} you have already finished you all life..!`</span>);
+    };
+};
+
+<span class="kw">let</span> <span class="var">rohimLifeUpdate</span> = <span class="func">createLifeCounter</span>(<span class="str">"rohim"</span>);
+<span class="kw">let</span> <span class="var">shawonLifeUpdate</span> = <span class="func">createLifeCounter</span>(<span class="str">"shawon"</span>);
+
+<span class="func">rohimLifeUpdate</span>();
+<span class="func">rohimLifeUpdate</span>();
+<span class="func">shawonLifeUpdate</span>();
+<span class="func">rohimLifeUpdate</span>();
+<span class="func">rohimLifeUpdate</span>();</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">ROHIM you have 2 life remain.<br>ROHIM you have 1 life
+                                    remain.<br>SHAWON you have 2 life remain.<br>ROHIM you have 0 life remain.<br>ROHIM
+                                    you have already finished you all life..!</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 07 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">07 — Custom Sort (Descending Numbers)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 7: Custom Sort - Descending Numbers
+sortDescending (nums) - sort an array of numbers from Largest to
+smallest, using a comparator callback passed to .sort(). Return a NEW 
+array don't mutate the original nums array.
+Input:
+    [1, 10, 2, 25, 3]
+Output:
+    [25, 10, 3, 2, 1]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">sortDescending</span> = (<span class="var">nums</span>) => {
+    <span class="kw">const</span> <span class="var">shortedArray</span> = [...<span class="var">nums</span>].<span class="func">sort</span>((<span class="var">a</span>, <span class="var">b</span>) => <span class="var">b</span> - <span class="var">a</span>);
+    <span class="kw">return</span> <span class="var">shortedArray</span>;
+};
+
+<span class="kw">const</span> <span class="var">nums</span> = [<span class="num">1</span>, <span class="num">10</span>, <span class="num">2</span>, <span class="num">25</span>, <span class="num">3</span>];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">sortDescending</span>(<span class="var">nums</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Array after operation:"</span>, <span class="var">nums</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 25, 10, 3, 2, 1 ]<br>Array after operation: [ 1, 10, 2,
+                                    25, 3 ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Problem 08 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">08 — Fix Mutation Bug (Discount Preview)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Problem 8: Fix the Mutation Bug Discount Preview
+previewDiscount (cart) should return a NEW array showing what each
+cart item's price WOULD be after a 10% discount, WITHOUT changing
+the original cart. The buggy version below accidentally mutates the original objects because objects/arrays are passed by REFERENCE writing to item.price inside map() edits the
+very same object the original cart array points to.
+
+Input:
+cart =
+[
+    { name: "Pen", price: 100},
+    { name: "Bag", price: 500 },
+]
+Output (new array; original cart price fields unchanged):
+[
+    { name: "Pen", price: 90 },
+    { name: "Bag", price: 450},
+]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">previewDiscount</span> = (<span class="var">cart</span>) => {
+    <span class="kw">const</span> <span class="var">updatedCart</span> = <span class="var">cart</span>.<span class="func">map</span>(({ <span class="var">price</span>, ...<span class="var">rest</span> }) => {
+        <span class="kw">return</span> { ...<span class="var">rest</span>, <span class="var">price</span>: <span class="var">price</span> - <span class="var">price</span> * <span class="num">0.1</span> };
+    });
+    <span class="kw">return</span> <span class="var">updatedCart</span>;
+};
+
+<span class="kw">let</span> <span class="var">cart</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">price</span>: <span class="num">100</span> },
+    { <span class="var">name</span>: <span class="str">"Bag"</span>, <span class="var">price</span>: <span class="num">500</span> }
+];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">previewDiscount</span>(<span class="var">cart</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="var">cart</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ { name: 'Pen', price: 90 }, { name: 'Bag', price: 450 }
+                                    ]<br>[ { name: 'Pen', price: 100 }, { name: 'Bag', price: 500 } ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+
+        </section>
+
+
+        <!-- ==================== MORE ES6 PROBLEM SOLVING PRACTICE (PART 3) ==================== -->
+        <section class="daily-entry">
+
+            <!-- Outer Accordion: Main Problem Solving Header -->
+            <details class="main-problem-accordion">
+                <summary class="main-accordion-header">
+                    <span>⚡ ES6 Problem Solving Practice (Task 1 - 10)</span>
+                    <span class="icon">🔽</span>
+                </summary>
+
+                <div class="main-accordion-body">
+
+                    <!-- Task 01 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">01 — Format Prices with Dollar Sign</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 1: Format Prices with Dollar Sign
+map() ব্যবহার করে সংখ্যার অ্যারে থেকে ডলার সাইন ($) সহ স্ট্রিং অ্যারে তৈরি করা।
+Input: [100, 250, 75]
+Output: ["$100", "$250", "$75"]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getFormattedPrices</span> = (<span class="var">prices</span>) => {
+    <span class="kw">const</span> <span class="var">newArray</span> = <span class="var">prices</span>.<span class="func">map</span>((<span class="var">n</span>) => <span class="str">`$${<span class="var">n</span>}`</span>);
+    <span class="kw">return</span> <span class="var">newArray</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getFormattedPrices</span>([<span class="num">100</span>, <span class="num">250</span>, <span class="num">75</span>]));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ '$100', '$250', '$75' ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 02 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">02 — Filter Available Products</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 2: Filter Available Products
+filter() এবং Object Destructuring ব্যবহার করে কেবল স্টকে থাকা পণ্যগুলো (stock > 0) আলাদা করা।
+Input: [{ name: "Pen", stock: 5 }, { name: "Bag", stock: 0 }, { name: "Notebook", stock: 2 }]
+Output: [{ name: "Pen", stock: 5 }, { name: "Notebook", stock: 2 }]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getAvailableProducts</span> = (<span class="var">products</span>) => {
+    <span class="kw">const</span> <span class="var">wantedProduct</span> = <span class="var">products</span>.<span class="func">filter</span>(({ <span class="var">stock</span> }) => <span class="var">stock</span> > <span class="num">0</span>);
+    <span class="kw">return</span> <span class="var">wantedProduct</span>;
+};
+
+<span class="kw">const</span> <span class="var">products</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">stock</span>: <span class="num">5</span> },
+    { <span class="var">name</span>: <span class="str">"Bag"</span>, <span class="var">stock</span>: <span class="num">0</span> },
+    { <span class="var">name</span>: <span class="str">"Notebook"</span>, <span class="var">stock</span>: <span class="num">2</span> }
+];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getAvailableProducts</span>(<span class="var">products</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[<br>&nbsp;&nbsp;{ name: 'Pen', stock: 5 },<br>&nbsp;&nbsp;{
+                                    name: 'Notebook', stock: 2 }<br>]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 03 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">03 — Find Product by Name</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 3: Find Product by Name
+find() এবং Object Destructuring ব্যবহার করে নির্দিষ্ট নাম অনুযায়ী প্রোডাক্ট খুঁজে বের করা।
+Input: products = [{ name: "Pen", price: 10 }, { name: "Bag", price: 500 }], name = "Bag"
+Output: { name: "Bag", price: 500 }
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">findProductByName</span> = (<span class="var">products</span>, <span class="var">name</span>) => {
+    <span class="kw">const</span> <span class="var">expectedProduct</span> = <span class="var">products</span>.<span class="func">find</span>(({ <span class="var">name</span>: <span class="var">Name</span> }) => <span class="var">Name</span> === <span class="var">name</span>);
+    <span class="kw">return</span> <span class="var">expectedProduct</span>;
+};
+
+<span class="kw">const</span> <span class="var">Products</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">price</span>: <span class="num">10</span> },
+    { <span class="var">name</span>: <span class="str">"Bag"</span>, <span class="var">price</span>: <span class="num">500</span> }
+];
+<span class="kw">const</span> <span class="var">name</span> = <span class="str">"Bag"</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">findProductByName</span>(<span class="var">Products</span>, <span class="var">name</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">{ name: 'Bag', price: 500 }</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 04 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">04 — Total Stock Value</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 4: Total Stock Value
+reduce() ব্যবহার করে সব পণ্যের মোট স্টক ভ্যালু (price * stock) গণনা করা।
+Input: [{ price: 50, stock: 4 }, { price: 20, stock: 10 }]
+Output: 400 (50*4 + 20*10)
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getTotalStockValue</span> = (<span class="var">products</span>) => {
+    <span class="kw">const</span> <span class="var">totalPrice</span> = <span class="var">products</span>.<span class="func">reduce</span>((<span class="var">acc</span>, { <span class="var">price</span>, <span class="var">stock</span> }) => <span class="var">acc</span> + <span class="var">price</span> * <span class="var">stock</span>, <span class="num">0</span>);
+    <span class="kw">return</span> <span class="var">totalPrice</span>;
+};
+
+<span class="kw">const</span> <span class="var">productsArray</span> = [
+    { <span class="var">price</span>: <span class="num">50</span>, <span class="var">stock</span>: <span class="num">4</span> },
+    { <span class="var">price</span>: <span class="num">20</span>, <span class="var">stock</span>: <span class="num">10</span> }
+];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getTotalStockValue</span>(<span class="var">productsArray</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">400</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 05 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">05 — Discounted Total for Category</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 5: Discounted Total for Category
+নির্দিষ্ট ক্যাটাগরির পণ্য ফিল্টার করে ১০% ডিসকাউন্ট প্রয়োগের পর মোট দাম বের করা।
+Input: products = [{ name: "Pen", category: "stationery", price: 100 }, { name: "Bag", category: "accessory", price: 500 }, { name: "Notebook", category: "stationery", price: 60 }], category = "stationery"
+Output: 144 ((100 - 10) + (60 - 6))
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getDiscountedTotalForCategory</span> = (<span class="var">products</span>, <span class="var">category</span>) => {
+    <span class="kw">const</span> <span class="var">totalPrice</span> = <span class="var">products</span>.<span class="func">filter</span>(({ <span class="var">category</span>: <span class="var">Category</span> }) => <span class="var">Category</span> === <span class="var">category</span>)
+        .<span class="func">reduce</span>((<span class="var">acc</span>, { <span class="var">price</span> }) => <span class="var">acc</span> + <span class="var">price</span> - (<span class="var">price</span> * <span class="num">10</span> / <span class="num">100</span>), <span class="num">0</span>);
+    <span class="kw">return</span> <span class="var">totalPrice</span>;
+};
+
+<span class="kw">const</span> <span class="var">PRODUCTS</span> = [
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">category</span>: <span class="str">"stationery"</span>, <span class="var">price</span>: <span class="num">100</span> },
+    { <span class="var">name</span>: <span class="str">"Bag"</span>, <span class="var">category</span>: <span class="str">"accessory"</span>, <span class="var">price</span>: <span class="num">500</span> },
+    { <span class="var">name</span>: <span class="str">"Notebook"</span>, <span class="var">category</span>: <span class="str">"stationery"</span>, <span class="var">price</span>: <span class="num">60</span> }
+];
+<span class="kw">const</span> <span class="var">category</span> = <span class="str">"stationery"</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getDiscountedTotalForCategory</span>(<span class="var">PRODUCTS</span>, <span class="var">category</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">144</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 06 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">06 — Auto-Increment ID Generator (Closure)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 6: Auto-Increment ID Generator (Closure)
+JavaScript Closure ব্যবহার করে প্রাইভেট আইডি কাউন্টার তৈরি করা যা প্রতি কলে ১ করে বাড়ে।
+Input: nextId() sequentially
+Output: 1, 2, 3, 4...
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">createIdGenerator</span> = () => {
+    <span class="kw">let</span> <span class="var">id</span> = <span class="num">0</span>;
+    <span class="kw">return</span> () => {
+        <span class="var">id</span>++;
+        <span class="kw">return</span> <span class="var">id</span>;
+    };
+};
+
+<span class="kw">const</span> <span class="var">nextId</span> = <span class="func">createIdGenerator</span>();
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">nextId</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">nextId</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">nextId</span>());
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">nextId</span>());</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">1<br>2<br>3<br>4</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 07 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">07 — Sort Products by Price (Ascending)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 7: Sort Products by Price (Ascending)
+Spread Operator (...) দিয়ে কপি করে মূল অ্যারে অক্ষত রেখে পণ্যের দাম ছোট থেকে বড় (Ascending) সাজানো।
+Input: [{ name: "Bag", price: 500 }, { name: "Pen", price: 10 }, { name: "Notebook", price: 60 }]
+Output: [{ name: "Pen", price: 10 }, { name: "Notebook", price: 60 }, { name: "Bag", price: 500 }]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">sortByPriceAscending</span> = (<span class="var">products</span>) => {
+    <span class="kw">const</span> <span class="var">newArray</span> = [...<span class="var">products</span>].<span class="func">sort</span>((<span class="var">a</span>, <span class="var">b</span>) => <span class="var">a</span>.<span class="var">price</span> - <span class="var">b</span>.<span class="var">price</span>);
+    <span class="kw">return</span> <span class="var">newArray</span>;
+};
+
+<span class="kw">const</span> <span class="var">arrayProdutcs</span> = [
+    { <span class="var">name</span>: <span class="str">"Bag"</span>, <span class="var">price</span>: <span class="num">500</span> },
+    { <span class="var">name</span>: <span class="str">"Pen"</span>, <span class="var">price</span>: <span class="num">10</span> },
+    { <span class="var">name</span>: <span class="str">"Notebook"</span>, <span class="var">price</span>: <span class="num">60</span> }
+];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">sortByPriceAscending</span>(<span class="var">arrayProdutcs</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Original Array:"</span>, <span class="var">arrayProdutcs</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[<br>&nbsp;&nbsp;{ name: 'Pen', price: 10
+                                    },<br>&nbsp;&nbsp;{ name: 'Notebook', price: 60 },<br>&nbsp;&nbsp;{ name: 'Bag',
+                                    price: 500 }<br>]<br>Original Array: [ { name: 'Bag', price: 500 }, { name: 'Pen',
+                                    price: 10 }, { name: 'Notebook', price: 60 } ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 08 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">08 — Apply Bonus Points (Immutability)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 8: Apply Bonus Points (Immutability)
+map() ও Spread Operator ব্যবহার করে মূল ইউজার অবজেক্ট পরিবর্তন না করে পয়েন্ট যোগ করা।
+Input: users = [{ name: "Rafi", points: 20 }], bonus = 5
+Output: [{ name: "Rafi", points: 25 }]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">applyBonusPoints</span> = (<span class="var">users</span>, <span class="var">bonus</span>) => {
+    <span class="kw">const</span> <span class="var">newArray</span> = <span class="var">users</span>.<span class="func">map</span>((<span class="var">user</span>) => {
+        <span class="kw">return</span> { ...<span class="var">user</span>, <span class="var">points</span>: <span class="var">user</span>.<span class="var">points</span> + <span class="var">bonus</span> };
+    });
+    <span class="kw">return</span> <span class="var">newArray</span>;
+};
+
+<span class="kw">const</span> <span class="var">users</span> = [{ <span class="var">name</span>: <span class="str">"Rafi"</span>, <span class="var">points</span>: <span class="num">20</span> }], <span class="var">bonus</span> = <span class="num">5</span>;
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">applyBonusPoints</span>(<span class="var">users</span>, <span class="var">bonus</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Original Users:"</span>, <span class="var">users</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ { name: 'Rafi', points: 25 } ]<br>Original Users: [ {
+                                    name: 'Rafi', points: 20 } ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 09 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">09 — Strict Match Checker</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 9: Strict Match Checker
+Strict Equality (===) ব্যবহার করে মান ও টাইপ উভয়ই চেক করা।
+Input: ("18", 18) and (18, 18)
+Output: "false", "true"
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">isStrictMatch</span> = (<span class="var">input</span>, <span class="var">target</span>) => <span class="var">input</span> === <span class="var">target</span> ? <span class="str">"true"</span> : <span class="str">"false"</span>;
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isStrictMatch</span>(<span class="str">"18"</span>, <span class="num">18</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">isStrictMatch</span>(<span class="num">18</span>, <span class="num">18</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">false<br>true</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 10 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">10 — Top Selling Product</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 10: Top Selling Product
+reduce() ব্যবহার করে অর্ডারের মধ্যে সবচেয়ে বেশি বিক্রি হওয়া (unitsSold) পণ্যের নাম বের করা।
+Input: [{ product: "Pen", unitsSold: 30 }, { product: "Bag", unitsSold: 12 }, { product: "Pen", unitsSold: 25 }]
+Output: "Pen"
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getTopSellingProduct</span> = (<span class="var">orders</span>) => {
+    <span class="kw">let</span> <span class="var">maxSold</span> = <span class="num">0</span>;
+    <span class="kw">const</span> <span class="var">topProduct</span> = <span class="var">orders</span>.<span class="func">reduce</span>((<span class="var">acc</span>, <span class="var">order</span>) => {
+        <span class="kw">if</span> (<span class="var">order</span>.<span class="var">unitsSold</span> > <span class="var">maxSold</span>) {
+            <span class="var">acc</span> = <span class="var">order</span>.<span class="var">product</span>;
+            <span class="var">maxSold</span> = <span class="var">order</span>.<span class="var">unitsSold</span>;
+        }
+        <span class="kw">return</span> <span class="var">acc</span>;
+    }, <span class="str">""</span>);
+    <span class="kw">return</span> <span class="var">topProduct</span>;
+};
+
+<span class="kw">const</span> <span class="var">Input</span> = [
+    { <span class="var">product</span>: <span class="str">"Pen"</span>, <span class="var">unitsSold</span>: <span class="num">30</span> },
+    { <span class="var">product</span>: <span class="str">"Bag"</span>, <span class="var">unitsSold</span>: <span class="num">12</span> },
+    { <span class="var">product</span>: <span class="str">"Pen"</span>, <span class="var">unitsSold</span>: <span class="num">25</span> }
+];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getTopSellingProduct</span>(<span class="var">Input</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Pen</div>
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+
+        </section>
+
+        <!-- ==================== MORE ES6 PROBLEM SOLVING PRACTICE (PART 4) ==================== -->
+        <section class="daily-entry">
+
+            <!-- Outer Accordion: Main Problem Solving Header -->
+            <details class="main-problem-accordion">
+                <summary class="main-accordion-header">
+                    <span>⚡ ES6 Basic & Utility Practice (Task 1 - 10)</span>
+                    <span class="icon">🔽</span>
+                </summary>
+
+                <div class="main-accordion-body">
+
+                    <!-- Task 01 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">01 — Calculate Final Bill with Default Tax</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 1: Calculate Final Bill with Default Tax
+Default Parameter (tax = 0.05) ব্যবহার করে ট্যাক্সসহ মোট বিল হিসাব করা।
+Input: calculateBill(1000, 0.10) এবং calculateBill(1000)
+Output: 1100 এবং 1050
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">calculateBill</span> = (<span class="var">amount</span>, <span class="var">tax</span> = <span class="num">0.05</span>) => {
+    <span class="kw">return</span> <span class="var">amount</span> + <span class="var">tax</span> * <span class="var">amount</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">calculateBill</span>(<span class="num">1000</span>, <span class="num">0.10</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">calculateBill</span>(<span class="num">1000</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">1100<br>1050</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 02 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">02 — Build Profile Card</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 2: Build Profile Card
+Object Destructuring এবং Template Literal (``) দিয়ে প্রোফাইল স্ট্রিং ফরমেট করা।
+Input: { name: "Arif", title: "Developer", company: "Programming Hero" }
+Output: "Arif \nDeveloper at Programming Hero"
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">buildProfileCard</span> = ({ <span class="var">name</span>, <span class="var">title</span>, <span class="var">company</span> }) => {
+    <span class="kw">return</span> <span class="str">`${<span class="var">name</span>} \n${<span class="var">title</span>} at ${<span class="var">company</span>}`</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">buildProfileCard</span>({ <span class="var">name</span>: <span class="str">"Arif"</span>, <span class="var">title</span>: <span class="str">"Developer"</span>, <span class="var">company</span>: <span class="str">"Programming Hero"</span> }));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Arif <br>Developer at Programming Hero</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 03 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">03 — Get Lowest Price</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 3: Get Lowest Price
+Math.min() এবং Spread Operator (...) ব্যবহার করে অ্যারের সর্বনিম্ন মান বের করা।
+Input: [340, 120, 560, 90]
+Output: 90
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getLowestPrice</span> = (<span class="var">prices</span>) => {
+    <span class="kw">return</span> <span class="obj">Math</span>.<span class="func">min</span>(...<span class="var">prices</span>);
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getLowestPrice</span>([<span class="num">340</span>, <span class="num">120</span>, <span class="num">560</span>, <span class="num">90</span>]));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">90</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 04 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">04 — Swap Values</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 4: Swap Values
+Array Destructuring ব্যবহার করে তৃতীয় কোনো ভ্যারিয়েবল ছাড়াই দুটি মান অদলবদল করা।
+Input: (5, 10)
+Output: [10, 5]
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">swapValues</span> = (<span class="var">a</span>, <span class="var">b</span>) => {
+    [<span class="var">a</span>, <span class="var">b</span>] = [<span class="var">b</span>, <span class="var">a</span>];
+    <span class="kw">return</span> [<span class="var">a</span>, <span class="var">b</span>];
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">swapValues</span>(<span class="num">5</span>, <span class="num">10</span>));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 10, 5 ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 05 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">05 — Nested Object Destructuring</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 5: Nested Object Destructuring
+Nested Object থেকে সরাসরি title ও department এর ভ্যালু বের করে অবজেক্ট আকারে রিটার্ন করা।
+Input: { name: "Nadia", job: { title: "PM", department: "Product" } }
+Output: { title: 'PM', department: 'Product' }
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getEmployeeDept</span> = ({ <span class="var">job</span>: { <span class="var">title</span>, <span class="var">department</span> } }) => {
+    <span class="kw">return</span> { <span class="var">title</span>, <span class="var">department</span> };
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getEmployeeDept</span>({ <span class="var">name</span>: <span class="str">"Nadia"</span>, <span class="var">job</span>: { <span class="var">title</span>: <span class="str">"PM"</span>, <span class="var">department</span>: <span class="str">"Product"</span> } }));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">{ title: 'PM', department: 'Product' }</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 06 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">06 — Promote Employee (Immutability)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 6: Promote Employee (Immutability)
+Object Spread Operator (...) দিয়ে মূল অবজেক্ট পরিবর্তন না করে টাইটেল আপডেট করা।
+Input: x = { name: "Rafi", title: "Junior Dev" }, newTitle = "Senior Dev"
+Output: { name: 'Rafi', title: 'Senior Dev' } (মূল x অপরিবর্তিত থাকবে)
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">promoteEmployee</span> = (<span class="var">employee</span>, <span class="var">newTitle</span>) => {
+    <span class="kw">const</span> <span class="var">newObj</span> = { ...<span class="var">employee</span>, <span class="var">title</span>: <span class="var">newTitle</span> };
+    <span class="kw">return</span> <span class="var">newObj</span>;
+};
+
+<span class="kw">let</span> <span class="var">x</span> = { <span class="var">name</span>: <span class="str">"Rafi"</span>, <span class="var">title</span>: <span class="str">"Junior Dev"</span> };
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">promoteEmployee</span>(<span class="var">x</span>, <span class="str">"Senior Dev"</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Original:"</span>, <span class="var">x</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">{ name: 'Rafi', title: 'Senior Dev' }<br>Original: { name:
+                                    'Rafi', title: 'Junior Dev' }</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 07 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">07 — Sum All Prices (for...of)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 7: Sum All Prices (for...of)
+for...of লুপ ব্যবহার করে অ্যারের সব উপাদানের যোগফল নির্ণয় করা।
+Input: [100, 250, 75]
+Output: 425
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">sumAllPrices</span> = (<span class="var">prices</span>) => {
+    <span class="kw">let</span> <span class="var">sum</span> = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> <span class="var">x</span> <span class="kw">of</span> <span class="var">prices</span>) <span class="var">sum</span> += <span class="var">x</span>;
+    <span class="kw">return</span> <span class="var">sum</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">sumAllPrices</span>([<span class="num">100</span>, <span class="num">250</span>, <span class="num">75</span>]));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">425</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 08 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">08 — Get Manager Name (Optional Chaining)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 8: Get Manager Name (Optional Chaining)
+Optional Chaining (?.) ব্যবহার করে নিরাপদে নেস্টেড প্রপার্টি এক্সেস করা যেন কোনো এরর না আসে।
+Input: { name: "Mim", manager: { name: "Tanvir" } } এবং { name: "Rafi" }
+Output: "Tanvir" এবং undefined
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">getManagerName</span> = (<span class="var">employee</span>) => {
+    <span class="kw">return</span> <span class="var">employee</span>?.<span class="var">manager</span>?.<span class="var">name</span>;
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getManagerName</span>({ <span class="var">name</span>: <span class="str">"Mim"</span>, <span class="var">manager</span>: { <span class="var">name</span>: <span class="str">"Tanvir"</span> } }));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">getManagerName</span>({ <span class="var">name</span>: <span class="str">"Rafi"</span> }));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">Tanvir<br>undefined</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 09 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">09 — Split First and Rest (Rest Operator)</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 9: Split First and Rest (Rest Operator)
+Rest Parameter (...rest) ব্যবহার করে প্রথম উপাদান এবং বাকি উপাদানগুলো আলাদা করা।
+Input: splitFirstRest(...[10, 20, 30, 40])
+Output: { first: 10, rest: [ 20, 30, 40 ] }
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">splitFirstRest</span> = (<span class="var">first</span>, ...<span class="var">rest</span>) => {
+    <span class="kw">return</span> { <span class="var">first</span>, <span class="var">rest</span> };
+};
+
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">splitFirstRest</span>(...[<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>]));</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">{ first: 10, rest: [ 20, 30, 40 ] }</div>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Task 10 -->
+                    <details class="accordion-item">
+                        <summary class="accordion-header">
+                            <span class="prob-title">10 — Clone and Update Array</span>
+                            <span class="icon">🔽</span>
+                        </summary>
+                        <div class="accordion-body">
+                            <div class="code-block">
+                                <pre><code><span class="com">/*
+Task 10: Clone and Update Array
+Spread Operator দিয়ে অ্যারে ক্লোন করে নির্দিষ্ট ইনডেক্সের ভ্যালু পরিবর্তন করা যেন মূল অ্যারে অপরিবর্তিত থাকে।
+Input: arr = [5, 10, 15], index = 1, newValue = 99
+Output: [5, 99, 15] (মূল arr [5, 10, 15] ই থাকবে)
+*/</span>
+
+<span class="com">// Solution</span>
+<span class="kw">const</span> <span class="func">cloneAndUpdate</span> = (<span class="var">arr</span>, <span class="var">index</span>, <span class="var">newValue</span>) => {
+    <span class="kw">const</span> <span class="var">array</span> = [...<span class="var">arr</span>];
+    <span class="var">array</span>[<span class="var">index</span>] = <span class="var">newValue</span>;
+    <span class="kw">return</span> <span class="var">array</span>;
+};
+
+<span class="kw">const</span> <span class="var">arr</span> = [<span class="num">5</span>, <span class="num">10</span>, <span class="num">15</span>];
+<span class="obj">console</span>.<span class="func">log</span>(<span class="func">cloneAndUpdate</span>(<span class="var">arr</span>, <span class="num">1</span>, <span class="num">99</span>));
+<span class="obj">console</span>.<span class="func">log</span>(<span class="str">"Original Array:"</span>, <span class="var">arr</span>);</code></pre>
+                            </div>
+                            <div class="output-box">
+                                <div class="output-title">Output</div>
+                                <div class="output-content">[ 5, 99, 15 ]<br>Original Array: [ 5, 10, 15 ]</div>
+                            </div>
+                        </div>
+                    </details>
+
+                </div>
+            </details>
+
+        </section>
     </main>
 
     <script src="script.js"></script>

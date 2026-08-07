@@ -250,7 +250,7 @@ li code {
 }
 
 .output-content {
-    color: #ffffff !important;
+    color: #0044ff !important;
     font-weight: 500;
 }
 
@@ -367,6 +367,65 @@ li code {
     .code-block {
         font-size: 14px;
     }
+}
+
+/* ===================================================
+   🎯 MAIN ACCORDION & NESTED ITEM STYLING
+   =================================================== */
+
+/* মেইন সেকশনের বাইরের বক্স (নির্দিষ্ট সাইজ দেওয়া আছে) */
+.main-problem-accordion {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background-color: #1a1b26;
+    margin-top: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* মেইন প্রবলেম সলভিং হেডার স্টাইল */
+.main-accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #24283b, #1f2335);
+    cursor: pointer;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #38bdf8;
+    user-select: none;
+    list-style: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.main-accordion-header::-webkit-details-marker {
+    display: none;
+}
+
+/* মেইন একর্ডিয়নের ভেতরের প্যাডিং ও গ্যাপ */
+.main-accordion-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* আইকন অ্যানিমেশন (খোলা থাকলে ১৮০ ডিগ্রি ঘুরবে) */
+details[open]>summary .icon {
+    transform: rotate(180deg);
+}
+
+.icon {
+    display: inline-block;
+    transition: transform 0.25s ease;
+    font-size: 0.85rem;
+}
+
+.code-block pre .com {
+    color: #6a9955;
+    /* Comment color (vs-code style green) */
+    font-style: italic;
 }
 
 /* ===================================================
