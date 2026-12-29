@@ -383,30 +383,43 @@ function initTableOfContents() {
         }
     });
 
-    // Scroll spy using IntersectionObserver
+    // Scroll spy: highlight the last visible category heading at or above the header line
     function setActiveLink(id) {
         linkById.forEach((el, key) => {
             el.classList.toggle('active', key === id);
         });
     }
 
-    if (tocTargets.length > 0) {
-        setActiveLink(tocTargets[0].id);
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries
-                    .filter((e) => e.isIntersecting)
-                    .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-                if (visible.length > 0) {
-                    setActiveLink(visible[0].target.id);
-                }
-            },
-            {
-                rootMargin: '-110px 0px -65% 0px',
-                threshold: 0
+    function updateActiveTocOnScroll() {
+        if (tocTargets.length === 0) return;
+        const headerOffset = (parseInt(getComputedStyle(htmlElement).getPropertyValue('--header-height'), 10) || 96) + 36;
+        let currentId = tocTargets[0].id;
+
+        for (let i = 0; i < tocTargets.length; i++) {
+            const target = tocTargets[i];
+            if (target.classList.contains('is-filtered-out')) continue;
+            if (target.getBoundingClientRect().top <= headerOffset) {
+                currentId = target.id;
+            } else {
+                break;
             }
-        );
-        tocTargets.forEach((el) => observer.observe(el));
+        }
+        setActiveLink(currentId);
+    }
+
+    if (tocTargets.length > 0) {
+        let ticking = false;
+        const onScrollSpy = () => {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(() => {
+                updateActiveTocOnScroll();
+                ticking = false;
+            });
+        };
+        window.addEventListener('scroll', onScrollSpy, { passive: true });
+        window.addEventListener('resize', onScrollSpy);
+        updateActiveTocOnScroll();
     }
 
     if (tocToggleBtn) {

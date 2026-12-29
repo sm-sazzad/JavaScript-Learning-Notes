@@ -113,6 +113,8 @@
 
 html {
     scroll-behavior: smooth;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -121,6 +123,8 @@ body {
     color: var(--text-color);
     line-height: 1.8;
     font-size: 18px;
+    max-width: 100%;
+    overflow-x: clip;
     transition: background-color 0.3s, color 0.3s;
 }
 
@@ -398,11 +402,12 @@ body {
     background: transparent;
     border: none;
     color: var(--text-color);
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1;
     cursor: pointer;
-    padding: 2px 6px;
-    border-radius: 6px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
 }
 
 .toc-close-btn:hover {
@@ -558,6 +563,7 @@ body {
     margin-top: 50px;
     margin-bottom: 20px;
     color: var(--text-color);
+    overflow-wrap: break-word;
 }
 
 .content-area > .category-title:first-child {
@@ -566,6 +572,8 @@ body {
 
 .daily-entry {
     margin-top: 24px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .daily-entry .category-title {
@@ -580,6 +588,9 @@ body {
     padding: 35px 40px;
     margin-bottom: 40px;
     box-shadow: var(--card-shadow);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .topic-section h2 {
@@ -641,6 +652,8 @@ body {
 .code-wrapper {
     position: relative;
     margin: 25px 0;
+    max-width: 100%;
+    min-width: 0;
 }
 
 .code-wrapper .code-block {
@@ -682,7 +695,9 @@ body {
     color: var(--code-text);
     padding: 24px;
     border-radius: 12px;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     margin: 25px 0;
     font-family: 'Fira Code', monospace;
     font-size: 16px;
@@ -720,6 +735,8 @@ strong code {
     font-family: 'Fira Code', monospace;
     font-size: 0.92em;
     font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
 }
 
 /* Syntax Highlighting */
@@ -763,7 +780,9 @@ strong code {
     margin: 15px 0 20px 0;
     font-family: 'Fira Code', monospace;
     font-size: 15px;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .output-title {
@@ -779,6 +798,7 @@ strong code {
     color: var(--output-text);
     font-weight: 500;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 /* ===================================================
@@ -790,6 +810,8 @@ strong code {
     flex-direction: column;
     gap: 12px;
     margin-top: 15px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .accordion-item {
@@ -797,6 +819,8 @@ strong code {
     border: 1px solid var(--accordion-border);
     border-radius: 10px;
     overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
     transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -828,6 +852,8 @@ strong code {
 .prob-title {
     font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
     letter-spacing: 0.3px;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 .accordion-item[open] > .accordion-header {
@@ -840,6 +866,9 @@ strong code {
     padding: 20px;
     background-color: var(--accordion-body-bg);
     color: var(--accordion-body-text);
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 .accordion-body p {
@@ -857,6 +886,8 @@ strong code {
     background-color: var(--main-accordion-bg);
     margin-top: 20px;
     overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
     transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
@@ -876,6 +907,11 @@ strong code {
     border-bottom: 1px solid var(--main-accordion-border);
 }
 
+.main-accordion-header > span:first-child {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
 .main-accordion-header::-webkit-details-marker {
     display: none;
 }
@@ -885,6 +921,8 @@ strong code {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    min-width: 0;
+    max-width: 100%;
 }
 
 .icon {
@@ -945,9 +983,10 @@ details[open] > summary .icon {
 
 @media screen and (max-width: 1024px) {
     .page-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         width: 94%;
         margin: 20px auto 50px;
+        gap: 0;
     }
 
     .hamburger-btn {
@@ -966,14 +1005,21 @@ details[open] > summary .icon {
         left: 0;
         bottom: 0;
         width: min(300px, 84vw);
+        height: 100vh;
+        height: 100dvh;
         max-height: 100vh;
+        max-height: 100dvh;
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
         border-radius: 0 14px 14px 0;
         z-index: 200;
+        visibility: hidden;
         transform: translateX(-105%);
-        transition: transform 0.25s ease;
+        transition: transform 0.25s ease, visibility 0.25s ease;
+        -webkit-overflow-scrolling: touch;
     }
 
     .toc-sidebar.open {
+        visibility: visible;
         transform: translateX(0);
     }
 
@@ -984,23 +1030,24 @@ details[open] > summary .icon {
 
 @media screen and (max-width: 768px) {
     body {
-        font-size: 16px;
-        line-height: 1.6;
+        font-size: 15.5px;
+        line-height: 1.65;
     }
 
     .main-header {
-        padding: 12px 0;
+        padding: 10px 0;
     }
 
     .header-content {
-        width: 95%;
+        width: 100%;
+        padding: 0 14px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas:
             "logo controls"
             "search search";
         align-items: center;
-        gap: 10px 12px;
+        gap: 10px 10px;
     }
 
     .logo-area {
@@ -1015,6 +1062,7 @@ details[open] > summary .icon {
     .header-controls {
         grid-area: controls;
         justify-self: end;
+        gap: 8px;
     }
 
     .search-box {
@@ -1024,112 +1072,201 @@ details[open] > summary .icon {
 
     .search-input {
         width: 100%;
+        padding: 8px 34px 8px 34px;
+        font-size: 14px;
     }
 
     .logo-area h1 {
-        font-size: 19px;
-        line-height: 1.3;
+        font-size: 18px;
+        line-height: 1.25;
+        overflow-wrap: break-word;
     }
 
     .logo-area p {
-        font-size: 12.5px;
+        font-size: 12px;
+        line-height: 1.35;
     }
 
     .page-layout {
         width: 100%;
-        padding: 12px;
-        margin: 0 auto 40px;
+        padding: 12px 12px 24px;
+        margin: 0 auto 36px;
     }
 
     .category-title {
-        font-size: 22px;
-        margin-top: 30px;
-        margin-bottom: 15px;
+        font-size: 20px;
+        line-height: 1.35;
+        margin-top: 28px;
+        margin-bottom: 14px;
     }
 
     .topic-section {
-        padding: 16px;
-        margin-bottom: 20px;
-        border-radius: 10px;
+        padding: 16px 14px;
+        margin-bottom: 18px;
+        border-radius: 12px;
     }
 
     .topic-section h2 {
-        font-size: 18px;
-        line-height: 1.4;
+        font-size: 17.5px;
+        line-height: 1.35;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
     }
 
     .topic-section h3 {
-        font-size: 16px;
+        font-size: 15.5px;
+    }
+
+    .topic-section ul,
+    .topic-section ol {
+        margin-left: 18px;
     }
 
     p,
     li {
         font-size: 15px;
-        line-height: 1.6;
+        line-height: 1.65;
+    }
+
+    p code,
+    li code,
+    strong code {
+        font-size: 0.86em;
+        padding: 1px 5px;
+    }
+
+    .dom-tip {
+        padding: 10px 12px;
+        font-size: 13.5px;
     }
 
     .code-wrapper {
-        margin: 16px 0;
+        margin: 14px 0;
     }
 
     .code-block {
-        padding: 14px;
-        margin: 16px 0;
+        padding: 12px;
+        margin: 14px 0;
         border-radius: 8px;
-        font-size: 14px;
+        font-size: 13px;
+        line-height: 1.55;
     }
 
     .code-wrapper .code-block {
-        padding-top: 40px;
+        padding-top: 38px;
+    }
+
+    .copy-btn {
+        top: 7px;
+        right: 7px;
+        padding: 3px 8px;
+        font-size: 11px;
     }
 
     .output-box {
-        padding: 12px;
-        margin-top: 12px;
+        padding: 10px 12px;
+        margin: 12px 0 8px;
+        font-size: 13px;
     }
 
     .output-content {
-        font-size: 14px;
+        font-size: 13px;
+    }
+
+    .accordion-toolbar {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .toolbar-btn {
+        padding: 5px 10px;
+        font-size: 12px;
     }
 
     .accordion-header {
-        padding: 14px 15px;
+        padding: 13px 14px;
         font-size: 14px;
+        line-height: 1.4;
+        gap: 10px;
     }
 
     .accordion-body {
-        padding: 14px;
-    }
-
-    .main-accordion-header {
-        padding: 14px 15px;
-        font-size: 1rem;
-    }
-
-    .main-accordion-body {
         padding: 12px;
     }
 
+    .main-accordion-header {
+        padding: 13px 14px;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        gap: 10px;
+    }
+
+    .main-accordion-body {
+        padding: 10px;
+        gap: 10px;
+    }
+
     .back-to-top {
-        right: 16px;
-        bottom: 16px;
+        right: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
         width: 40px;
         height: 40px;
         font-size: 18px;
     }
 }
 
-@media screen and (max-width: 480px) {
+@media screen and (max-width: 420px) {
     body {
-        font-size: 15px;
+        font-size: 14.5px;
+    }
+
+    .header-content {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .logo-area h1 {
+        font-size: 16.5px;
+    }
+
+    .logo-area p {
+        display: none;
+    }
+
+    .switch-track {
+        width: 54px;
+        height: 28px;
+        padding: 0 6px;
+    }
+
+    .switch-thumb {
+        width: 20px;
+        height: 20px;
+    }
+
+    [data-theme="dark"] .switch-thumb {
+        transform: translateX(26px);
+    }
+
+    .hamburger-btn {
+        width: 34px;
+        height: 32px;
+    }
+
+    .page-layout {
+        padding: 10px 10px 20px;
     }
 
     .category-title {
-        font-size: 20px;
+        font-size: 18.5px;
+    }
+
+    .topic-section {
+        padding: 14px 12px;
     }
 
     .topic-section h2 {
-        font-size: 17px;
+        font-size: 16.5px;
     }
 
     p,
@@ -1138,6 +1275,7 @@ details[open] > summary .icon {
     }
 
     .code-block {
-        font-size: 13px;
+        font-size: 12.2px;
+        padding: 11px;
     }
 }
