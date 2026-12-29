@@ -8,6 +8,40 @@
     --primary-color: #2563eb;
     --card-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
 
+    /* Output Box */
+    --output-bg: rgba(37, 99, 235, 0.05);
+    --output-accent: #10b981;
+    --output-text: #1d4ed8;
+
+    /* Accordion (Light Theme) */
+    --accordion-bg: #f8fafc;
+    --accordion-border: #cbd5e1;
+    --accordion-header-bg: #f1f5f9;
+    --accordion-header-hover: #e2e8f0;
+    --accordion-header-text: #1e293b;
+    --accordion-header-active: #2563eb;
+    --accordion-body-bg: #ffffff;
+    --accordion-body-text: #334155;
+
+    --main-accordion-bg: #ffffff;
+    --main-accordion-border: #cbd5e1;
+    --main-accordion-header-bg: linear-gradient(135deg, #eff6ff, #dbeafe);
+    --main-accordion-header-text: #1d4ed8;
+
+    /* UI Controls */
+    --surface-hover: #f1f5f9;
+    --input-bg: #f8fafc;
+    --header-height: 92px;
+    --scrollbar-thumb: rgba(100, 116, 139, 0.25);
+    --scrollbar-thumb-hover: rgba(37, 99, 235, 0.55);
+
+    /* Switch */
+    --switch-bg: #e2e8f0;
+    --switch-border: #cbd5e1;
+    --switch-thumb: #ffffff;
+    --switch-sun: #f59e0b;
+    --switch-moon: #64748b;
+
     /* Syntax Highlighting Colors */
     --code-bg: #0f172a;
     --code-text: #f8fafc;
@@ -35,6 +69,39 @@
     --border-color: #1f2937;
     --primary-color: #60a5fa;
     --card-shadow: 0 4px 25px -2px rgba(0, 0, 0, 0.4);
+
+    /* Output Box */
+    --output-bg: rgba(96, 165, 250, 0.08);
+    --output-accent: #34d399;
+    --output-text: #93c5fd;
+
+    /* Accordion (Dark Theme) */
+    --accordion-bg: #1e1e2e;
+    --accordion-border: #313244;
+    --accordion-header-bg: #1e1e2e;
+    --accordion-header-hover: #2b2b3f;
+    --accordion-header-text: #cdd6f4;
+    --accordion-header-active: #89b4fa;
+    --accordion-body-bg: #181825;
+    --accordion-body-text: #cbd5e1;
+
+    --main-accordion-bg: #1a1b26;
+    --main-accordion-border: rgba(255, 255, 255, 0.12);
+    --main-accordion-header-bg: linear-gradient(135deg, #24283b, #1f2335);
+    --main-accordion-header-text: #38bdf8;
+
+    /* UI Controls */
+    --surface-hover: #1f2937;
+    --input-bg: #0f172a;
+    --scrollbar-thumb: rgba(148, 163, 184, 0.2);
+    --scrollbar-thumb-hover: rgba(96, 165, 250, 0.55);
+
+    /* Switch */
+    --switch-bg: #1e293b;
+    --switch-border: #334155;
+    --switch-thumb: #0f172a;
+    --switch-sun: #64748b;
+    --switch-moon: #60a5fa;
 }
 
 /* Global Reset */
@@ -44,13 +111,16 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     line-height: 1.8;
     font-size: 18px;
-    /* ফন্ট সাইজ বাড়ানো হয়েছে */
     transition: background-color 0.3s, color 0.3s;
 }
 
@@ -66,13 +136,13 @@ body {
 }
 
 .header-content {
-    max-width: 1100px;
-    /* স্ক্রিনের বড় অংশ জুড়ে থাকার জন্য */
-    width: 85%;
+    max-width: 1380px;
+    width: 92%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
 .logo-area h1 {
@@ -86,32 +156,420 @@ body {
     opacity: 0.8;
 }
 
-/* Theme Toggle Button */
-.theme-btn {
-    background: transparent;
-    border: 2px solid var(--border-color);
-    color: var(--text-color);
-    padding: 10px 20px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.header-controls {
     display: flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s;
+    flex-shrink: 0;
 }
 
-.theme-btn:hover {
-    background-color: var(--border-color);
+/* Search Bar */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-color);
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 260px;
+    padding: 9px 34px 9px 36px;
+    border-radius: 30px;
+    border: 1px solid var(--border-color);
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.search-clear {
+    position: absolute;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 50%;
+    background: var(--border-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-clear:hover {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+.search-clear[hidden] {
+    display: none;
+}
+
+/* Premium Animated Theme Toggle Switch */
+.theme-switch {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+}
+
+.theme-switch:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+.switch-track {
+    position: relative;
+    width: 62px;
+    height: 32px;
+    border-radius: 999px;
+    background-color: var(--switch-bg);
+    border: 1px solid var(--switch-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.switch-icon {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.switch-sun {
+    color: var(--switch-sun);
+}
+
+.switch-moon {
+    color: var(--switch-moon);
+}
+
+.switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--switch-thumb);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-theme="dark"] .switch-thumb {
+    transform: translateX(30px);
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.theme-switch:hover .switch-track {
+    border-color: var(--primary-color);
+}
+
+/* Mobile Hamburger Icon Button */
+.hamburger-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 36px;
+    border-radius: 10px;
+    background-color: var(--switch-bg);
+    border: 1px solid var(--switch-border);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.hamburger-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Page Layout: Sticky TOC Sidebar + Main Content */
+.page-layout {
+    max-width: 1380px;
+    width: 92%;
+    margin: 32px auto 60px;
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* Sticky Table of Contents Sidebar + Ultra-Thin Custom Scrollbar */
+.toc-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 16px);
+    max-height: calc(100vh - var(--header-height) - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px 12px 16px 14px;
+    box-shadow: var(--card-shadow);
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.toc-sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.toc-sidebar::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 10px 0;
+}
+
+.toc-sidebar::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 999px;
+    transition: background-color 0.25s ease;
+}
+
+.toc-sidebar:hover::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+}
+
+.toc-sidebar::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+.toc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toc-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--primary-color);
+}
+
+.toc-close-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--text-color);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.toc-close-btn:hover {
+    background-color: var(--surface-hover);
+}
+
+.toc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.toc-link {
+    display: block;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    opacity: 0.85;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, opacity 0.15s;
+}
+
+.toc-link:hover {
+    background-color: var(--surface-hover);
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.toc-link.active {
+    background-color: var(--output-bg);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+    font-weight: 600;
+    opacity: 1;
+}
+
+.toc-sublist {
+    margin: 2px 0 6px 12px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.toc-sublink {
+    display: block;
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 12.5px;
+    line-height: 1.4;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0.75;
+    transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.toc-sublink:hover {
+    background-color: var(--surface-hover);
+    color: var(--primary-color);
+    opacity: 1;
+}
+
+.toc-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 190;
+}
+
+.toc-backdrop[hidden] {
+    display: none;
 }
 
 /* Main Content Area */
 .content-area {
-    max-width: 1100px;
-    /* ৮-৮৫% স্ক্রিন উইডথ */
-    width: 85%;
-    margin: 40px auto;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+}
+
+/* Search Status & Empty State */
+.search-status {
+    margin-bottom: 18px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background-color: var(--output-bg);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-color);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.no-results {
+    text-align: center;
+    padding: 48px 24px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    color: var(--text-color);
+}
+
+.no-results p {
+    margin-bottom: 16px;
+    opacity: 0.85;
+}
+
+/* Accordion Toolbar (Expand / Collapse All) */
+.accordion-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.toolbar-btn {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.toolbar-btn:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+/* Scroll Margin for Anchor Jumps under Sticky Header */
+.category-title,
+.topic-section,
+.main-problem-accordion {
+    scroll-margin-top: calc(var(--header-height) + 18px);
+}
+
+/* Category Headings & Daily Entry Sections */
+.category-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.content-area > .category-title:first-child {
+    margin-top: 0;
+}
+
+.daily-entry {
+    margin-top: 24px;
+}
+
+.daily-entry .category-title {
+    margin-top: 10px;
 }
 
 /* Topic Card Section */
@@ -132,31 +590,90 @@ body {
     color: var(--primary-color);
 }
 
-/* Explanation Box Inside Topics */
-.explain-card {
-    margin-bottom: 25px;
+.topic-section p,
+.topic-section ul,
+.topic-section ol {
+    margin-bottom: 14px;
 }
 
-.explain-card h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-    color: var(--text-color);
+.topic-section ul,
+.topic-section ol {
+    margin-left: 24px;
 }
 
-.explain-card p {
-    font-size: 18px;
-    margin-bottom: 15px;
-    opacity: 0.95;
+.topic-section li {
+    margin-bottom: 8px;
 }
 
-.concept-list {
-    margin-left: 20px;
-    margin-bottom: 15px;
+/* Language Label for Paired HTML/JS Blocks */
+.code-lang-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    background-color: var(--output-bg);
+    border: 1px solid var(--border-color);
+    padding: 2px 10px;
+    border-radius: 6px;
+    margin-top: 16px;
+    margin-bottom: -14px;
 }
 
-.concept-list li {
-    margin-bottom: 10px;
-    font-size: 17px;
+.accordion-body .code-lang-label {
+    margin-top: 12px;
+}
+
+/* Beginner Tip Box inside DOM Cards */
+.dom-tip {
+    margin-top: 16px;
+    margin-bottom: 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: rgba(245, 158, 11, 0.08);
+    border-left: 4px solid #f59e0b;
+    font-size: 0.94em;
+    line-height: 1.65;
+}
+
+/* Code Block Wrapper & Copy Button */
+.code-wrapper {
+    position: relative;
+    margin: 25px 0;
+}
+
+.code-wrapper .code-block {
+    margin: 0;
+    padding-top: 44px;
+}
+
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.copy-btn.copied {
+    background-color: rgba(16, 185, 129, 0.22);
+    border-color: #10b981;
+    color: #6ee7b7;
 }
 
 /* Code Block Styling */
@@ -169,31 +686,40 @@ body {
     margin: 25px 0;
     font-family: 'Fira Code', monospace;
     font-size: 16px;
-    /* কোডের ফন্ট সাইজ বড় করা হয়েছে */
     line-height: 1.6;
     box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+.code-block::-webkit-scrollbar {
+    height: 4px;
+}
+
+.code-block::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.28);
+    border-radius: 999px;
+}
+
+.code-block::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(96, 165, 250, 0.6);
 }
 
 /* Inline Code Highlight */
 p code,
-li code {
+li code,
+strong code {
     background-color: var(--border-color);
     color: var(--primary-color);
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 6px;
     font-family: 'Fira Code', monospace;
-    font-size: 16px;
+    font-size: 0.92em;
     font-weight: 600;
-}
-
-/* Note Box */
-.note-box {
-    background-color: rgba(37, 99, 235, 0.08);
-    border-left: 4px solid var(--primary-color);
-    padding: 15px 20px;
-    border-radius: 0 8px 8px 0;
-    font-size: 17px;
-    margin-top: 20px;
 }
 
 /* Syntax Highlighting */
@@ -229,33 +755,34 @@ li code {
 
 /* Output Box Styling */
 .output-box {
-    background-color: rgba(37, 99, 235, 0.05);
+    background-color: var(--output-bg);
     border: 1px solid var(--border-color);
-    border-left: 4px solid #10b981;
-    /* Green line for Output */
+    border-left: 4px solid var(--output-accent);
     border-radius: 8px;
     padding: 12px 18px;
     margin: 15px 0 20px 0;
     font-family: 'Fira Code', monospace;
     font-size: 15px;
+    overflow-x: auto;
 }
 
 .output-title {
     font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
-    color: #10b981;
+    color: var(--output-accent);
     margin-bottom: 5px;
     letter-spacing: 0.5px;
 }
 
 .output-content {
-    color: #0044ff !important;
+    color: var(--output-text);
     font-weight: 500;
+    line-height: 1.6;
 }
 
 /* ===================================================
-   📂 ACCORDION STYLING (FOR PROBLEMS SECTION)
+   ACCORDION STYLING (FOR PROBLEMS & ES6 SECTIONS)
    =================================================== */
 
 .accordion-container {
@@ -265,145 +792,94 @@ li code {
     margin-top: 15px;
 }
 
-/* Accordion Card Container */
 .accordion-item {
-    background: #1e1e2e;
-    /* dark theme card background */
-    border: 1px solid #313244;
+    background: var(--accordion-bg);
+    border: 1px solid var(--accordion-border);
     border-radius: 10px;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* Accordion Header / Clickable Area */
 .accordion-header {
     padding: 16px 20px;
     font-size: 16px;
     font-weight: 600;
-    color: #cdd6f4;
+    background-color: var(--accordion-header-bg);
+    color: var(--accordion-header-text);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     list-style: none;
-    /* Default HTML arrow সরানো */
     user-select: none;
-    transition: background 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Hide native summary marker in Webkit/Firefox */
 .accordion-header::-webkit-details-marker {
     display: none;
 }
 
-/* Hover Effect */
 .accordion-header:hover {
-    background-color: #2b2b3f;
-    color: #89b4fa;
+    background-color: var(--accordion-header-hover);
+    color: var(--accordion-header-active);
 }
 
-/* Title Font */
 .prob-title {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
     letter-spacing: 0.3px;
 }
 
-/* Icon Animation on Open */
-.accordion-header .icon {
-    font-size: 12px;
-    transition: transform 0.3s ease;
+.accordion-item[open] > .accordion-header {
+    background-color: var(--accordion-header-hover);
+    border-bottom: 1px solid var(--accordion-border);
+    color: var(--accordion-header-active);
 }
 
-.accordion-item[open] .accordion-header .icon {
-    transform: rotate(180deg);
-}
-
-.accordion-item[open] .accordion-header {
-    background-color: #2b2b3f;
-    border-bottom: 1px solid #313244;
-    color: #89b4fa;
-}
-
-/* Accordion Body / Expand Area */
 .accordion-body {
     padding: 20px;
-    background-color: #181825;
+    background-color: var(--accordion-body-bg);
+    color: var(--accordion-body-text);
 }
 
 .accordion-body p {
     margin-bottom: 12px;
-    color: #a6adc8;
-}
-
-/* Mobile Responsive adjustment for Accordion */
-@media screen and (max-width: 768px) {
-    .accordion-header {
-        padding: 14px 15px !important;
-        font-size: 14px !important;
-    }
-
-    .accordion-body {
-        padding: 14px !important;
-    }
-}
-
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-
-    .content-area,
-    .header-content {
-        width: 95%;
-    }
-
-    .topic-section {
-        padding: 20px;
-    }
-
-    body {
-        font-size: 16px;
-    }
-
-    .code-block {
-        font-size: 14px;
-    }
+    color: var(--accordion-body-text);
 }
 
 /* ===================================================
-   🎯 MAIN ACCORDION & NESTED ITEM STYLING
+   MAIN ACCORDION & NESTED ITEM STYLING
    =================================================== */
 
-/* মেইন সেকশনের বাইরের বক্স (নির্দিষ্ট সাইজ দেওয়া আছে) */
 .main-problem-accordion {
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid var(--main-accordion-border);
     border-radius: 10px;
-    background-color: #1a1b26;
+    background-color: var(--main-accordion-bg);
     margin-top: 20px;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-/* মেইন প্রবলেম সলভিং হেডার স্টাইল */
 .main-accordion-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 12px;
     padding: 16px 20px;
-    background: linear-gradient(135deg, #24283b, #1f2335);
+    background: var(--main-accordion-header-bg);
     cursor: pointer;
     font-size: 1.15rem;
     font-weight: 600;
-    color: #38bdf8;
+    color: var(--main-accordion-header-text);
     user-select: none;
     list-style: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--main-accordion-border);
 }
 
 .main-accordion-header::-webkit-details-marker {
     display: none;
 }
 
-/* মেইন একর্ডিয়নের ভেতরের প্যাডিং ও গ্যাপ */
 .main-accordion-body {
     padding: 16px;
     display: flex;
@@ -411,141 +887,257 @@ li code {
     gap: 12px;
 }
 
-/* আইকন অ্যানিমেশন (খোলা থাকলে ১৮০ ডিগ্রি ঘুরবে) */
-details[open]>summary .icon {
-    transform: rotate(180deg);
-}
-
 .icon {
-    display: inline-block;
-    transition: transform 0.25s ease;
-    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+    opacity: 0.78;
 }
 
-.code-block pre .com {
-    color: #6a9955;
-    /* Comment color (vs-code style green) */
-    font-style: italic;
+details[open] > summary .icon {
+    transform: rotate(180deg);
+    opacity: 1;
+}
+
+/* Back to Top Floating Button */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 150;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.back-to-top:hover {
+    transform: translateY(-3px);
+}
+
+.back-to-top[hidden] {
+    display: none;
+}
+
+/* Hidden Helper for Search Filtering */
+.is-filtered-out {
+    display: none;
 }
 
 /* ===================================================
-   📱 MOBILE & TABLET RESPONSIVE FIX (Font & Spacing)
+   RESPONSIVE ADJUSTMENTS (Tablet & Mobile)
    =================================================== */
 
-/* ১. ছোট স্ক্রিন বা মোবাইলের জন্য মূল সাইজ অ্যাডজাস্টমেন্ট (Max Width: 768px) */
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 1024px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+        width: 94%;
+        margin: 20px auto 50px;
+    }
 
-    /* পুরো পেজের মূল ফন্ট সাইজ বাড়াতে */
+    .hamburger-btn {
+        display: inline-flex;
+    }
+
+    .toc-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .toc-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(300px, 84vw);
+        max-height: 100vh;
+        border-radius: 0 14px 14px 0;
+        z-index: 200;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+    }
+
+    .toc-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .search-input {
+        width: 210px;
+    }
+}
+
+@media screen and (max-width: 768px) {
     body {
         font-size: 16px;
         line-height: 1.6;
     }
 
-    /* কনটেইনারের সাইড প্যাডিং কমানো যাতে লেখা ছড়ানোর জায়গা পায় */
-    .content-area,
-    main {
-        width: 100% !important;
-        padding: 12px !important;
-        margin: 0 auto !important;
+    .main-header {
+        padding: 12px 0;
     }
 
-    /* ক্যাটাগরি ও মেইন হেডিং বড় এবং স্পষ্ট করা */
-    .category-title,
-    h1 {
-        font-size: 22px !important;
-        line-height: 1.4 !important;
-        margin-top: 30px !important;
-        margin-bottom: 15px !important;
+    .header-content {
+        width: 95%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "logo controls"
+            "search search";
+        align-items: center;
+        gap: 10px 12px;
     }
 
-    /* প্রতিটি কার্ড বা সাব-সেকশনের ভেতরের প্যাডিং */
+    .logo-area {
+        grid-area: logo;
+        min-width: 0;
+    }
+
+    .header-actions {
+        display: contents;
+    }
+
+    .header-controls {
+        grid-area: controls;
+        justify-self: end;
+    }
+
+    .search-box {
+        grid-area: search;
+        width: 100%;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .logo-area h1 {
+        font-size: 19px;
+        line-height: 1.3;
+    }
+
+    .logo-area p {
+        font-size: 12.5px;
+    }
+
+    .page-layout {
+        width: 100%;
+        padding: 12px;
+        margin: 0 auto 40px;
+    }
+
+    .category-title {
+        font-size: 22px;
+        margin-top: 30px;
+        margin-bottom: 15px;
+    }
+
     .topic-section {
-        padding: 16px !important;
-        margin-bottom: 20px !important;
-        border-radius: 10px !important;
+        padding: 16px;
+        margin-bottom: 20px;
+        border-radius: 10px;
     }
 
-    /* টপিক হেডিং (h2, h3) ফন্ট সাইজ */
     .topic-section h2 {
-        font-size: 18px !important;
-        line-height: 1.4 !important;
+        font-size: 18px;
+        line-height: 1.4;
     }
 
     .topic-section h3 {
-        font-size: 16px !important;
+        font-size: 16px;
     }
 
-    /* প্যারাগ্রাফ, লিস্ট এবং সাধারণ লেখার সাইজ */
     p,
-    li,
-    span,
-    code {
-        font-size: 15px !important;
-        line-height: 1.6 !important;
+    li {
+        font-size: 15px;
+        line-height: 1.6;
     }
 
-    /* কোড ব্লক রেসপন্সিভ ও স্ক্রোলযোগ্য করা */
+    .code-wrapper {
+        margin: 16px 0;
+    }
+
     .code-block {
-        padding: 12px !important;
-        border-radius: 8px !important;
-        overflow-x: auto !important;
-        /* কোড যেন স্ক্রিনের বাইরে না যায় */
+        padding: 14px;
+        margin: 16px 0;
+        border-radius: 8px;
+        font-size: 14px;
     }
 
-    .code-block pre code {
-        font-size: 14px !important;
-        /* প্রফেশনাল কোড ফন্ট সাইজ */
-        font-family: 'Fira Code', monospace !important;
+    .code-wrapper .code-block {
+        padding-top: 40px;
     }
 
-    /* আউটপুট বক্সের লেখা বড় ও স্পষ্ট করা */
     .output-box {
-        padding: 12px !important;
-        margin-top: 12px !important;
-    }
-
-    .output-title {
-        font-size: 13px !important;
+        padding: 12px;
+        margin-top: 12px;
     }
 
     .output-content {
-        font-size: 14px !important;
+        font-size: 14px;
     }
 
-    /* হেডার সেকশন রেসপন্সিভ */
-    .main-header {
-        padding: 15px !important;
+    .accordion-header {
+        padding: 14px 15px;
+        font-size: 14px;
     }
 
-    .main-header h1 {
-        font-size: 20px !important;
+    .accordion-body {
+        padding: 14px;
     }
 
-    .main-header p {
-        font-size: 13px !important;
+    .main-accordion-header {
+        padding: 14px 15px;
+        font-size: 1rem;
+    }
+
+    .main-accordion-body {
+        padding: 12px;
+    }
+
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
     }
 }
 
-/* ২. খুব ছোট স্ক্রিনের মোবাইল (Max Width: 480px) */
 @media screen and (max-width: 480px) {
     body {
         font-size: 15px;
     }
 
     .category-title {
-        font-size: 20px !important;
+        font-size: 20px;
     }
 
     .topic-section h2 {
-        font-size: 17px !important;
+        font-size: 17px;
     }
 
     p,
     li {
-        font-size: 14px !important;
+        font-size: 14px;
     }
 
-    .code-block pre code {
-        font-size: 13px !important;
+    .code-block {
+        font-size: 13px;
     }
 }
